@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>義大利 IG 景點行程表</title>
+<meta name="claude:search" content="A day-by-day travel itinerary for Venice, Florence and Rome built from saved Instagram spots, grouped by neighbourhood so each day's walk flows. Each day has its own pin map with a numbered route, times, walking distances, transport notes and Google Maps links. Like a printed trip planner or route book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=DM+Sans:opsz,wght@9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1416);--ink:light-dark(#16201f,#e8eeec);--mut:light-dark(#5b6766,#9aa8a6);
+--line:light-dark(#e3e8e7,#26302f);--card:light-dark(#f5f7f6,#172022);
+--ve:light-dark(#0b7480,#3fb7c2);--fi:light-dark(#b8521a,#ec8a4f);--ro:light-dark(#a1232a,#e8676c);--tr:light-dark(#5f6e1f,#aabd55);
+--band:#11292d;--acc:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--band);color:#eef4f3}
+header .wrap{padding-top:34px;padding-bottom:26px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+.lede{max-width:760px;color:#c3d3d1;margin:0 0 22px}
+.strip{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px}
+.strip a{display:block;text-decoration:none;padding:8px 2px 7px;border-radius:6px;text-align:center;font:700 13px/1.2 "DM Sans",sans-serif;color:#fff}
+.strip a small{display:block;font:500 11px/1.3 "Noto Sans TC";opacity:.85}
+.strip a:hover,.strip a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:#c3d3d1}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.c-ve{background:#0b7480}.c-fi{background:#b8521a}.c-ro{background:#a1232a}.c-tr{background:#5f6e1f}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;white-space:nowrap;padding:8px 18px}
+nav.scroll a{text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px;color:var(--mut)}
+nav.scroll a:hover{background:var(--card);color:var(--ink)}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px;font-weight:900}
+h3{font-size:19px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 18px}
+.over{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.over{grid-template-columns:minmax(0,1fr)}}
+.ocard{background:var(--card);border-radius:14px;padding:14px}
+.ocard h3{margin:0 0 4px}
+.ocard .keys{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-top:8px}
+.ocard .keys b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.day{padding:36px 0;border-bottom:1px solid var(--line)}
+.dh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.dnum{font:700 44px/1 "DM Sans",sans-serif;color:var(--cc)}
+.dnum small{font:500 16px "Noto Sans TC";color:var(--mut);margin-left:6px}
+.dh h2{flex:1 1 260px}
+.tag{font-size:13px;font-weight:700;color:#fff;background:var(--cc);padding:3px 10px;border-radius:999px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:sticky;top:64px;background:var(--card);border-radius:14px;padding:10px}
+@media(max-width:860px){.mapbox{position:static}}
+svg.map{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#eef3f1,#121b1d)}
+svg.map text{font:700 12px "DM Sans",sans-serif}
+.maplinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:10px;background:var(--cc,var(--ink));color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.meta{font-size:13px;color:var(--mut);margin-top:8px}
+ol.stops{list-style:none;margin:0;padding:0}
+ol.stops li{display:grid;grid-template-columns:34px 56px minmax(0,1fr);gap:0 10px;padding:10px 6px;border-radius:10px;cursor:default}
+ol.stops li.on{background:var(--card)}
+.pin{width:28px;height:28px;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;font:700 13px "DM Sans";margin-top:1px}
+li.trn .pin{background:transparent;color:var(--cc);border:2px dashed var(--cc)}
+.tm{font:700 14px/1.9 "DM Sans",sans-serif;color:var(--mut)}
+.nm{font-weight:700}
+.nm a{text-decoration:none;border-bottom:1px solid var(--line)}
+.nm a:hover{border-color:var(--cc)}
+.nt{font-size:14.5px;color:var(--mut);grid-column:3}
+.ig{font-size:12px;font-weight:700;color:var(--cc);margin-left:6px}
+.leg{grid-column:3;font-size:12.5px;color:var(--mut)}
+.box{border-left:4px solid var(--cc);background:var(--card);padding:12px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+.box b{display:block;margin-bottom:2px}
+.box.w{border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.plain{padding-left:20px;margin:0}ul.plain li{margin:4px 0}
+.src a{word-break:break-all}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
+@media(max-width:600px){
+ .strip{grid-template-columns:repeat(6,minmax(0,1fr))}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>義大利 17 天：IG 收藏照路線排</h1>
+ <p class="lede">1/29–2/14，威尼斯 4 晚、佛羅倫斯 5 晚、羅馬 7 晚。群組 Reels 整理出的 124 個有座標的點，依街區排進每天，盡量一天只走一區、順著走不回頭。點日期跳到那天。</p>
+ <div class="strip" id="strip"></div>
+ <div class="legend"><span><i class="c-ve"></i>威尼斯</span><span><i class="c-fi"></i>佛羅倫斯</span><span><i class="c-ro"></i>羅馬</span><span><i class="c-tr"></i>城外一日遊</span></div>
+</div></header>
+<nav class="scroll" aria-label="章節">
+ <a href="#overview">各城分區</a><a href="#day-0129">威尼斯</a><a href="#day-0202">佛羅倫斯</a><a href="#day-0207">羅馬</a><a href="#transport">交通總整理</a><a href="#book">要先訂的</a><a href="#left">沒排進的點</a><a href="#sources">查證來源</a>
+</nav>
+
+<section id="overview"><div class="wrap">
+ <h2>先看分區：每天的點都擠在一塊</h2>
+ <p class="sub">每個顏色是一天，同色的點在地圖上是一團的，就代表那天不用來回跑。圈是 IG 收藏點，菱形是飯店。</p>
+ <div class="over" id="over"></div>
+</div></section>
+
+<div class="wrap" id="days"></div>
+
+<section id="transport"><div class="wrap">
+ <h2>交通總整理</h2>
+ <p class="sub">價格與時刻以出發前官網為準；標「未查證」的是沒查到可靠來源的。</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>段落</th><th>方式</th><th>時間</th><th>費用</th><th>備註</th></tr></thead>
+  <tbody id="ttab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <h2>要先訂的</h2>
+ <div class="two">
+  <div><h3>門票／時段</h3><ul class="plain" id="b1"></ul></div>
+  <div><h3>餐廳訂位</h3><ul class="plain" id="b2"></ul></div>
+ </div>
+ <h3>排程依據：休館日</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>地點</th><th>休息</th><th>所以排在</th></tr></thead>
+  <tbody id="ctab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="left"><div class="wrap">
+ <h2>沒排進的點</h2>
+ <p class="sub">124 個點裡有 8 個沒排進每天的路線，原因如下；有空可以替換。</p>
+ <ul class="plain" id="leftlist"></ul>
+</div></section>
+
+<section id="sources" class="src"><div class="wrap">
+ <h2>查證來源</h2>
+ <p class="sub">2026-12-19 查的。座標來自群組整理的 Google My Maps 匯入檔。</p>
+ <ul class="plain" id="srclist"></ul>
+</div></section>
+<footer><div class="wrap">景點描述摘自群組 IG 收藏整理；開放時間、價格可能變動，出發前再確認一次。</div></footer>
+
+<script>
+{
+const DATA={"P": {"Ponte dell'Accademia 學院橋": {"n": "Ponte dell'Accademia 學院橋", "a": "Ponte dell'Accademia, Dorsoduro, 30123 Venezia VE, Italy", "ll": [45.43131, 12.32874], "d": "日落拍照點，可拍大運河與貢多拉。", "ig": true}, "Antica Macelleria Cecchini": {"n": "Antica Macelleria Cecchini", "a": "Via XX Luglio 11, 50022 Greve in Chianti FI, Italy", "ll": [43.54449, 11.31639], "d": "1780年開業的傳奇肉舖餐廳，Dario Cecchini主理，固定價格、固定時段共享長桌吃牛肉全餐，最後以丁骨牛排收尾，需提前官網預約；距佛羅倫斯車程不到一小時。", "ig": true}, "Schostal Originals": {"n": "Schostal Originals", "a": "Via della Fontanella di Borghese 29, 00186 Roma RM, Italy", "ll": [41.90405, 12.47746], "d": "1870年開業的睡衣／居家服精品老店，曾吸引Zendaya、Harry Styles等到訪。", "ig": true}, "Trattoria Il Vagone": {"n": "Trattoria Il Vagone", "a": "Calle Priuli dei Cavaletti 106/A, 30121 Venezia VE, Italy", "ll": [45.44187, 12.32207], "d": "威尼斯聖露西亞車站步行可達的餐廳，主打威尼斯傳統菜與海鮮，價格合理。", "ig": true}, "Gondola Dogana Vallaresso": {"n": "Gondola Dogana Vallaresso", "a": "Calle Vallaresso, 30124 Venezia VE, Italy", "ll": [45.43283, 12.33695], "d": "聖馬可廣場附近的2歐元短程貢多拉體驗，非完整30分鐘行程。", "ig": true}, "Giotto Pizzeria": {"n": "Giotto Pizzeria", "a": "Via Panzani 57, 50123 Firenze FI, Italy", "ll": [43.77436, 11.2505], "d": "佛羅倫斯評價很好的拿坡里披薩，選擇多、價格合理；另有Novoli、Firenze Sud分店。", "ig": true}, "Antico Forno Roscioli": {"n": "Antico Forno Roscioli", "a": "Via dei Chiavari 34, 00186 Roma RM, Italy", "ll": [41.89459, 12.47428], "d": "羅馬人日常麵包店，現烤麵包、披薩與甜點。", "ig": true}, "Pastevere": {"n": "Pastevere", "a": "Lungotevere Gianicolense 84, 00165 Roma RM, Italy", "ll": [41.89655, 12.45798], "d": "梵蒂岡與Trastevere之間的手工義大利麵店，主打Carbonara與慢燉肉醬寬麵，樓上有冷氣用餐區。", "ig": true}, "Giunti Odeon Libreria e Cinema": {"n": "Giunti Odeon Libreria e Cinema", "a": "Piazza degli Strozzi 8, 50123 Firenze FI, Italy", "ll": [43.77091, 11.25231], "d": "佛羅倫斯最古老的百年電影院結合書店，一樓書店、二樓電影院，晚間21點放映經典電影；《愛情怎麼翻譯》取景地。", "ig": true}, "Giolitti": {"n": "Giolitti", "a": "Via degli Uffici del Vicario 40, 00186 Roma RM, Italy", "ll": [41.90107, 12.47722], "d": "羅馬老牌冰淇淋店，推薦必吃；亦出現在羅馬美食合集中。", "ig": true}, "La Panetteria": {"n": "La Panetteria", "a": "Via della Panetteria 13a/14, 00187 Roma RM, Italy", "ll": [41.90188, 12.48436], "d": "特雷維噴泉附近幾步路的羅馬餐廳，主打地道羅馬菜，無遊客套餐。", "ig": true}, "Chiesa di Sant'Ignazio di Loyola 聖依納爵堂": {"n": "Chiesa di Sant'Ignazio di Loyola 聖依納爵堂", "a": "Via del Caravita 8A, 00186 Roma RM, Italy", "ll": [41.89907, 12.47972], "d": "萬神殿旁幾分鐘路程，圓頂與天花板為畫作，地面有標記點可看透視效果；爆紅鏡子需投1歐元，免費參觀，9:00-23:30。", "ig": true}, "Saporizzo": {"n": "Saporizzo", "a": "Piazza d'Aracoeli 13, 00186 Roma RM, Italy", "ll": [41.89443, 12.48083], "d": "羅馬三明治／夾餡披薩店，有無麩質選項。", "ig": true}, "Pantheon 萬神殿": {"n": "Pantheon 萬神殿", "a": "Piazza della Rotonda, 00186 Roma RM, Italy", "ll": [41.89863, 12.47686], "d": "近2000年歷史，世界最大無鋼筋混凝土穹頂，直徑43.3公尺，天眼為室內唯一光源。", "ig": true}, "Traghetto Gondole Santa Sofia": {"n": "Traghetto Gondole Santa Sofia", "a": "Fondamenta Santa Sofia, Cannaregio, 30121 Venezia VE, Italy", "ll": [45.44117, 12.3349], "d": "2歐元搭貢多拉橫渡大運河，從Cannaregio的Santa Sofia到Rialto市場旁，非30分鐘觀光船。", "ig": true}, "Fondaco dei Tedeschi 德國商館天台": {"n": "Fondaco dei Tedeschi 德國商館天台", "a": "Fondaco dei Tedeschi, 30124 Venezia VE, Italy", "ll": [45.43832, 12.33765], "d": "威尼斯大運河旁的德國商館天台，可俯瞰大運河與鐘樓，天氣好時可見遠方雪山；DFS已於2025年結束營業，天台參觀需預約。", "ig": true}, "Trevi Fountain 特雷維噴泉": {"n": "Trevi Fountain 特雷維噴泉", "a": "Fontana di Trevi, Piazza di Trevi, 00187 Roma RM, Italy", "ll": [41.90094, 12.48331], "d": "建議凌晨2至5點半前往特雷維噴泉，避開人潮。", "ig": true}, "Largo di Torre Argentina 托雷阿根廷廣場": {"n": "Largo di Torre Argentina 托雷阿根廷廣場", "a": "Largo di Torre Argentina, 00186 Roma RM, Italy", "ll": [41.89607, 12.4768], "d": "羅馬萬神殿附近的兩千年古神廟遺址，現為知名的貓咪聚落與貓咪庇護所。", "ig": true}, "Piazza della Signoria 領主廣場": {"n": "Piazza della Signoria 領主廣場", "a": "Piazza della Signoria, 50122 Firenze FI, Italy", "ll": [43.7697, 11.25595], "d": "佛羅倫斯領主廣場週二晚間10點的露天管弦樂演出，雕像環繞的廣場夜景。", "ig": true}, "馬爾他騎士團鑰匙孔": {"n": "馬爾他騎士團鑰匙孔", "a": "Piazza dei Cavalieri di Malta 3, 00153 Roma RM, Italy", "ll": [41.883, 12.47848], "d": "羅馬馬爾他騎士團鑰匙孔，透過鑰匙孔可一眼看到聖彼得大教堂，串連義大利、梵蒂岡與馬爾他三地。", "ig": true}, "Vicus Caprarius 水之城地下遺址": {"n": "Vicus Caprarius 水之城地下遺址", "a": "Vicolo del Puttarello 25, 00187 Roma RM, Italy", "ll": [41.90041, 12.48412], "d": "特雷維噴泉旁的地下考古遺址Vicus Caprarius（水之城），可見古羅馬建築與仍供水給噴泉的Aqua Virgo水道，門票約4歐元。", "ig": true}, "Benor Maschere 面具店": {"n": "Benor Maschere 面具店", "a": "Lista Vecchia dei Bari 1164, 30135 Venezia VE, Italy", "ll": [45.44082, 12.32515], "d": "威尼斯面具店Benor Maschere，可看到職人製作面具的熱忱，地址Santa Croce, 1164。", "ig": true}, "海神噴泉飲水機": {"n": "海神噴泉飲水機", "a": "Fontana del Nettuno, Piazza della Signoria, 50122 Firenze FI, Italy", "ll": [43.76982, 11.25603], "d": "佛羅倫斯海神雕像後方牆上的免費飲水機，左邊氣泡水、右邊一般水，夏天解渴的好去處。", "ig": true}, "烏菲茲美術館 Uffizi Galleries": {"n": "烏菲茲美術館 Uffizi Galleries", "a": "Piazzale degli Uffizi 6, 50122 Firenze FI, Italy", "ll": [43.76838, 11.25584], "d": "佛羅倫斯烏菲茲美術館公布5,000萬歐元全面翻新計畫，涵蓋雕塑繪畫館、彼提宮與波波里花園，修復期間保持開放。", "ig": true}, "Piazza del Duomo 佛羅倫斯主教座堂廣場": {"n": "Piazza del Duomo 佛羅倫斯主教座堂廣場", "a": "Piazza del Duomo, 50122 Firenze FI, Italy", "ll": [43.7728, 11.25731], "d": "佛羅倫斯主教座堂廣場晚間10點的現場音樂演出，整個廣場如電影場景。", "ig": true}, "Piazza Trilussa": {"n": "Piazza Trilussa", "a": "Piazza Trilussa, 00153 Roma RM, Italy", "ll": [41.89176, 12.47013], "d": "特拉斯提弗列 Piazza Trilussa，日落後有街頭音樂與表演，建議晚上 8 點後前往；可搭 8 號電車至 Piazza Belli。", "ig": true}, "Ponte Vecchio 佛羅倫斯老橋": {"n": "Ponte Vecchio 佛羅倫斯老橋", "a": "Lungarno degli Archibusieri 8, 50122 Firenze FI, Italy", "ll": [43.76828, 11.25408], "d": "介紹佛羅倫斯老橋中間供奉的雕像及其故事。", "ig": true}, "Zecchi Colori Belle Arti": {"n": "Zecchi Colori Belle Arti", "a": "Via dello Studio 19, 50122 Firenze FI, Italy", "ll": [43.77199, 11.25682], "d": "佛羅倫斯百年畫材店 Zecchi Colori Belle Arti，地址 Via dello Studio 19；提醒義大利店家暑假可能休息。", "ig": true}, "Sistine Chapel 西斯汀禮拜堂": {"n": "Sistine Chapel 西斯汀禮拜堂", "a": "Cappella Sistina, Via delle Fondamenta, 00120 Città del Vaticano", "ll": [41.90289, 12.45406], "d": "講述西斯汀禮拜堂禁止拍照的歷史原因（源自修復贊助的獨家拍攝權）。", "ig": true}, "Caffè Teichner": {"n": "Caffè Teichner", "a": "Piazza di San Lorenzo in Lucina 15, 00186 Roma RM, Italy", "ll": [41.90343, 12.478], "d": "羅馬 Caffè Teichner 的冰咖啡，地址 Piazza di S. Lorenzo in Lucina 15。", "ig": true}, "RoofTop Lounge at Hotel Fontana": {"n": "RoofTop Lounge at Hotel Fontana", "a": "Via del Lavatore, 00187 Roma RM, Italy", "ll": [41.90105, 12.48423], "d": "特雷維噴泉旁 Hotel Fontana 的屋頂酒吧，可避開人潮看噴泉，入場 €25 含一杯飲品與小食。", "ig": true}, "Teatro La Fenice 鳳凰歌劇院": {"n": "Teatro La Fenice 鳳凰歌劇院", "a": "Campo San Fantin 1965, 30124 Venezia VE, Italy", "ll": [45.43373, 12.33393], "d": "威尼斯鳳凰歌劇院，地址 Campo S. Fantin 1965；參觀可現場購票，欣賞歌劇建議事先購票。", "ig": true}, "Colosseum 羅馬競技場": {"n": "Colosseum 羅馬競技場", "a": "Piazza del Colosseo, 00184 Roma RM, Italy", "ll": [41.89028, 12.49216], "d": "羅馬競技場；另有官方夜間導覽 Reel（€50，60 分鐘含一層、競技場地面與地下層，僅官網 ticketing.colosseo.it 販售）。", "ig": true}, "Piazzale Michelangelo 米開朗基羅廣場": {"n": "Piazzale Michelangelo 米開朗基羅廣場", "a": "Piazzale Michelangelo, 50125 Firenze FI, Italy", "ll": [43.76313, 11.265], "d": "佛羅倫斯米開朗基羅廣場的短片。", "ig": true}, "Vivoli": {"n": "Vivoli", "a": "Via dell'Isola delle Stinche 7r, 50122 Firenze FI, Italy", "ll": [43.76996, 11.2601], "d": "佛羅倫斯百年老店 Vivoli 的 Affogato，許多明星曾打卡，地址 Via Isola delle Stinche 7r。", "ig": true}, "Altare della Patria 維托里亞諾": {"n": "Altare della Patria 維托里亞諾", "a": "Piazza Venezia, 00186 Roma RM, Italy", "ll": [41.89482, 12.48296], "d": "羅馬維托里亞諾（祖國祭壇，又稱結婚蛋糕、打字機）頂樓是看日落的好地點，可搭電梯上頂樓。", "ig": true}, "Spanish Steps 西班牙階梯": {"n": "Spanish Steps 西班牙階梯", "a": "Piazza di Spagna, 00187 Roma RM, Italy", "ll": [41.90494, 12.48308], "d": "羅馬經典景點，通往聖三一教堂的階梯。", "ig": true}, "Booktique": {"n": "Booktique", "a": "Via della Stelletta 17, 00186 Roma RM, Italy", "ll": [41.90159, 12.47608], "d": "羅馬書店。", "ig": true}, "Roman Forum 羅馬廣場": {"n": "Roman Forum 羅馬廣場", "a": "Foro Romano, Via della Salara Vecchia 5, 00186 Roma RM, Italy", "ll": [41.89251, 12.48417], "d": "古羅馬政治與商業中心遺址。", "ig": true}, "Galleria Doria Pamphilj": {"n": "Galleria Doria Pamphilj", "a": "Via del Corso 305, 00187 Roma RM, Italy", "ll": [41.89796, 12.48164], "d": "私人宮殿美術館，收藏豐富。", "ig": true}, "Galleria Spada": {"n": "Galleria Spada", "a": "Piazza Capo di Ferro 13, 00186 Roma RM, Italy", "ll": [41.89422, 12.47193], "d": "以波羅米尼透視迴廊聞名的美術館。", "ig": true}, "Villa Borghese": {"n": "Villa Borghese", "a": "Giardini di Villa Borghese, Viale Madama Letizia, 00197 Roma RM, Italy", "ll": [41.9149, 12.48279], "d": "羅馬大公園，可划船、散步。", "ig": true}, "Bar Della Musa": {"n": "Bar Della Musa", "a": "Hotel Locarno, Via della Penna 22, 00196 Roma RM, Italy", "ll": [41.90965, 12.47469], "d": "Hotel Locarno 內的酒吧。", "ig": true}, "Mercato delle Stampe": {"n": "Mercato delle Stampe", "a": "Piazza Borghese, 00186 Roma RM, Italy", "ll": [41.90365, 12.47617], "d": "廣場旁的古董版畫市集。", "ig": true}, "Roscioli Salumeria": {"n": "Roscioli Salumeria", "a": "Via dei Giubbonari 21, 00186 Roma RM, Italy", "ll": [41.89426, 12.47427], "d": "知名熟食店，可吃冷盤配酒。", "ig": true}, "Parco Savello 橘園": {"n": "Parco Savello 橘園", "a": "Via di Santa Sabina, 00153 Roma RM, Italy", "ll": [41.88517, 12.48108], "d": "阿文提諾山丘上的橘園，日落散步好去處。", "ig": true}, "Regoli Pasticceria": {"n": "Regoli Pasticceria", "a": "Via dello Statuto 60, 00185 Roma RM, Italy", "ll": [41.89487, 12.50096], "d": "1916年創立的百年老店，羅馬生乳包名店。", "ig": true}, "Sant'Eustachio Caffè": {"n": "Sant'Eustachio Caffè", "a": "Piazza di Sant'Eustachio 82, 00186 Roma RM, Italy", "ll": [41.8983, 12.4754], "d": "1938年創立，堅持柴燒烘豆的百年咖啡店，修女咖啡有名。", "ig": true}, "Tazza d'Oro 金杯咖啡": {"n": "Tazza d'Oro 金杯咖啡", "a": "Via degli Orfani 84, 00186 Roma RM, Italy", "ll": [41.89958, 12.47743], "d": "1946年創立，萬神殿旁的金杯咖啡，生乳包亦受推崇。", "ig": true}, "Castel Sant'Angelo 聖天使城堡": {"n": "Castel Sant'Angelo 聖天使城堡", "a": "Lungotevere Castello 50, 00186 Roma RM, Italy", "ll": [41.90311, 12.4663], "d": "台伯河畔的古堡。", "ig": true}, "Piazza Navona 納沃納廣場": {"n": "Piazza Navona 納沃納廣場", "a": "Piazza Navona, 00186 Roma RM, Italy", "ll": [41.89781, 12.47319], "d": "巴洛克風格的長形廣場。", "ig": true}, "Sant'Ivo alla Sapienza": {"n": "Sant'Ivo alla Sapienza", "a": "Corso del Rinascimento 40, 00186 Roma RM, Italy", "ll": [41.89818, 12.47405], "d": "波羅米尼設計的巴洛克教堂。", "ig": true}, "Portico of Octavia": {"n": "Portico of Octavia", "a": "Via del Portico d'Ottavia, 00186 Roma RM, Italy", "ll": [41.89227, 12.47843], "d": "古羅馬奧克塔維亞門廊遺址。", "ig": true}, "Palazzo Sciarra": {"n": "Palazzo Sciarra", "a": "Via Marco Minghetti, 00187 Roma RM, Italy", "ll": [41.90001, 12.48184], "d": "科爾索大道旁的歷史宮殿（街道層級定位）。", "ig": true}, "I Pizzicaroli": {"n": "I Pizzicaroli", "a": "Via della Fossa 9, 00186 Roma RM, Italy", "ll": [41.899, 12.47095], "d": "羅馬街頭美食。", "ig": true}, "Ostevia": {"n": "Ostevia", "a": "Via dei Coronari, 00186 Roma RM, Italy", "ll": [41.90048, 12.47014], "d": "羅馬街頭美食（街道層級定位）。", "ig": true}, "Pastificio Guerra": {"n": "Pastificio Guerra", "a": "Via della Croce 8, 00187 Roma RM, Italy", "ll": [41.90643, 12.48089], "d": "1918年創立的麵店，可外帶現煮義大利麵。", "ig": true}, "Mizio's": {"n": "Mizio's", "a": "Via degli Zingari 54A, 00184 Roma RM, Italy", "ll": [41.89515, 12.49189], "d": "羅馬街頭美食。", "ig": true}, "Dar Filettaro a Santa Barbara": {"n": "Dar Filettaro a Santa Barbara", "a": "Largo dei Librari 88, 00186 Roma RM, Italy", "ll": [41.89464, 12.47377], "d": "以炸鱈魚片聞名的老店。", "ig": true}, "Trattoria Da Enzo al 29": {"n": "Trattoria Da Enzo al 29", "a": "Via dei Vascellari 29, 00153 Roma RM, Italy", "ll": [41.88811, 12.47779], "d": "特拉斯提弗列的平價羅馬菜餐廳。", "ig": true}, "Ristorante il Fellini": {"n": "Ristorante il Fellini", "a": "Via Sicilia 150, 00187 Roma RM, Italy", "ll": [41.90931, 12.49362], "d": "羅馬平價餐廳。", "ig": true}, "Felice a Testaccio": {"n": "Felice a Testaccio", "a": "Via Mastro Giorgio 29, 00153 Roma RM, Italy", "ll": [41.87857, 12.47738], "d": "Testaccio 區的知名餐廳，以 Cacio e pepe 聞名。", "ig": true}, "Spaghetteria l'Archetto": {"n": "Spaghetteria l'Archetto", "a": "Via dell'Archetto 21, 00187 Roma RM, Italy", "ll": [41.8992, 12.48298], "d": "專賣義大利麵的平價餐廳。", "ig": true}, "Trattoria al Moro": {"n": "Trattoria al Moro", "a": "Vicolo delle Bollette, 00187 Roma RM, Italy", "ll": [41.90066, 12.4822], "d": "特雷維噴泉附近的平價餐廳（街道層級定位）。", "ig": true}, "La Montecarlo": {"n": "La Montecarlo", "a": "Vicolo Savelli 13, 00186 Roma RM, Italy", "ll": [41.89759, 12.47076], "d": "納沃納廣場附近的披薩店。", "ig": true}, "Osteria Bonelli": {"n": "Osteria Bonelli", "a": "Viale dell'Acquedotto Alessandrino 172, 00177 Roma RM, Italy", "ll": [41.87618, 12.54722], "d": "羅馬東區的平價餐廳。", "ig": true}, "Palazzo Poli": {"n": "Palazzo Poli", "a": "Via della Stamperia 6, 00187 Roma RM, Italy", "ll": [41.9015, 12.48346], "d": "特雷維噴泉背後的宮殿。", "ig": true}, "Villa Giulia": {"n": "Villa Giulia", "a": "Piazzale di Villa Giulia 9, 00196 Roma RM, Italy", "ll": [41.91834, 12.47775], "d": "伊特魯里亞國家博物館所在地。", "ig": true}, "Galleria Borghese": {"n": "Galleria Borghese", "a": "Piazzale Scipione Borghese 5, 00197 Roma RM, Italy", "ll": [41.91416, 12.49208], "d": "博爾蓋塞美術館，需提前預約。", "ig": true}, "Biblioteca Alessandrina": {"n": "Biblioteca Alessandrina", "a": "Piazzale Aldo Moro, 00185 Roma RM, Italy", "ll": [41.89989, 12.5124], "d": "羅馬大學城的亞歷山大圖書館。", "ig": true}, "Palazzo Barberini": {"n": "Palazzo Barberini", "a": "Via delle Quattro Fontane 13, 00187 Roma RM, Italy", "ll": [41.90338, 12.48981], "d": "巴貝里尼宮，國家古代藝術畫廊。", "ig": true}, "Osteria da Fortunata": {"n": "Osteria da Fortunata", "a": "Corso del Rinascimento 17, 00186 Roma RM, Italy", "ll": [41.89767, 12.47397], "d": "手工義大利麵名店，Amatriciana 與 Carbonara 受推崇。", "ig": true}, "Tonnarello": {"n": "Tonnarello", "a": "Via della Paglia 1, 00153 Roma RM, Italy", "ll": [41.8898, 12.4693], "d": "特拉斯提弗列的義大利麵店，Cacio e pepe 與 Carbonara 受推崇。", "ig": true}, "La Nuova Piazzetta Navona": {"n": "La Nuova Piazzetta Navona", "a": "Via della Posta Vecchia 4, 00186 Roma RM, Italy", "ll": [41.89771, 12.47351], "d": "納沃納廣場旁的義大利麵店，青醬蛤蜊麵受推崇。", "ig": true}, "La Vita è Un Mozzico": {"n": "La Vita è Un Mozzico", "a": "Via Angelo Brunetti 4, 00186 Roma RM, Italy", "ll": [41.90914, 12.47677], "d": "以 pizza bianca 白披薩做三明治的店，秤重計價。", "ig": true}, "TWO SIZE": {"n": "TWO SIZE", "a": "Via del Governo Vecchio 88, 00186 Roma RM, Italy", "ll": [41.89802, 12.47152], "d": "提拉米蘇名店，開心果口味受推崇。", "ig": true}, "Osteria il Riposto": {"n": "Osteria il Riposto", "a": "Via Napoli 76, 00184 Roma RM, Italy", "ll": [41.89996, 12.49555], "d": "羅馬餐廳，牛排與義大利麵。", "ig": true}, "Canova Tadolini": {"n": "Canova Tadolini", "a": "Via del Babuino 151, 00187 Roma RM, Italy", "ll": [41.9081, 12.4793], "d": "雕塑大師 Canova 舊工作室改成的雕像咖啡廳，氣氛勝於餐點。", "ig": true}, "Osteria Barberini": {"n": "Osteria Barberini", "a": "Via della Purificazione 21, 00187 Roma RM, Italy", "ll": [41.90445, 12.48752], "d": "為松露燉飯而來，價位偏高。", "ig": true}, "Pompi": {"n": "Pompi", "a": "Via della Croce 88, 00187 Roma RM, Italy", "ll": [41.90649, 12.48086], "d": "提拉米蘇專賣店，口味選擇多。", "ig": true}, "La Pesceria Barberini": {"n": "La Pesceria Barberini", "a": "Via di San Nicola da Tolentino 23, 00187 Roma RM, Italy", "ll": [41.90455, 12.49038], "d": "海鮮餐廳，綜合炸物與螯蝦番茄義大利麵。", "ig": true}, "Old Bridge Gelateria": {"n": "Old Bridge Gelateria", "a": "Viale dei Bastioni di Michelangelo 5, 00192 Roma RM, Italy", "ll": [41.90639, 12.45634], "d": "梵蒂岡附近的冰淇淋店，店員會講簡單中文。", "ig": true}, "Bocca della Verità 真理之口": {"n": "Bocca della Verità 真理之口", "a": "Piazza della Bocca della Verità 18, 00186 Roma RM, Italy", "ll": [41.88839, 12.48162], "d": "傳說說謊者把手伸進口中會被咬住的石雕。", "ig": true}, "Campo de' Fiori 鮮花廣場": {"n": "Campo de' Fiori 鮮花廣場", "a": "Campo de' Fiori, 00186 Roma RM, Italy", "ll": [41.89551, 12.47201], "d": "白天是花市的廣場。", "ig": true}, "Palazzo Zuccari 祖卡里宮": {"n": "Palazzo Zuccari 祖卡里宮", "a": "Via Gregoriana 30, 00187 Roma RM, Italy", "ll": [41.90558, 12.48407], "d": "西班牙階梯附近的怪誕面孔立面宮殿。", "ig": true}, "Lupa Capitolina": {"n": "Lupa Capitolina", "a": "Capitoline Museums, Piazza del Campidoglio 1, 00186 Roma RM, Italy", "ll": [41.89323, 12.48283], "d": "卡比托利歐博物館內的母狼哺嬰雕像。", "ig": true}, "Trattoria Vecchia Roma": {"n": "Trattoria Vecchia Roma", "a": "Via Ferruccio 12B, 00185 Roma RM, Italy", "ll": [41.8937, 12.50241], "d": "羅馬餐廳。", "ig": true}, "Supplizio": {"n": "Supplizio", "a": "Via dei Banchi Vecchi 143, 00186 Roma RM, Italy", "ll": [41.89746, 12.4679], "d": "以炸物小吃聞名的店。", "ig": true}, "Li Rioni": {"n": "Li Rioni", "a": "Via dei Santi Quattro 24, 00184 Roma RM, Italy", "ll": [41.88872, 12.49783], "d": "競技場附近的披薩店。", "ig": true}, "L'Antico Forno di Fontana di Trevi": {"n": "L'Antico Forno di Fontana di Trevi", "a": "Via delle Muratte 8, 00187 Roma RM, Italy", "ll": [41.90068, 12.48307], "d": "特雷維噴泉旁的老麵包店。", "ig": true}, "Limon'è": {"n": "Limon'è", "a": "Via dei Baullari 18, 00186 Roma RM, Italy", "ll": [41.89619, 12.47248], "d": "檸檬雪酪與冰淇淋店。", "ig": true}, "All'Antico Vinaio": {"n": "All'Antico Vinaio", "a": "Via del Corso 510, 00186 Roma RM, Italy", "ll": [41.90851, 12.47719], "d": "佛羅倫斯起家的三明治名店羅馬分店。", "ig": true}, "Fontana dei Quattro Fiumi 四河噴泉": {"n": "Fontana dei Quattro Fiumi 四河噴泉", "a": "Piazza Navona 37, 00186 Roma RM, Italy", "ll": [41.89964, 12.47272], "d": "納沃納廣場中央的貝尼尼四河噴泉。", "ig": true}, "Basilica di Sant'Andrea della Valle": {"n": "Basilica di Sant'Andrea della Valle", "a": "Largo dei Chiavari, 00186 Roma RM, Italy", "ll": [41.89607, 12.47436], "d": "晨跑路線沿途的巴洛克教堂。", "ig": true}, "Ponte Sant'Angelo 聖天使橋": {"n": "Ponte Sant'Angelo 聖天使橋", "a": "Ponte Sant'Angelo, 00186 Roma RM, Italy", "ll": [41.90196, 12.46646], "d": "通往聖天使城堡的天使雕像橋。", "ig": true}, "Fontana della Dea Roma": {"n": "Fontana della Dea Roma", "a": "Piazza del Popolo, 00187 Roma RM, Italy", "ll": [41.91049, 12.47681], "d": "人民廣場中央的羅馬女神噴泉。", "ig": true}, "Chiesa di San Carlino alle Quattro Fontane": {"n": "Chiesa di San Carlino alle Quattro Fontane", "a": "Via delle Quattro Fontane 24, 00184 Roma RM, Italy", "ll": [41.90129, 12.49206], "d": "波羅米尼設計的小教堂。", "ig": true}, "Serra Moresca": {"n": "Serra Moresca", "a": "Via di Villa Torlonia, 00161 Roma RM, Italy", "ll": [41.91354, 12.5143], "d": "Villa Torlonia 內的摩爾式溫室。", "ig": true}, "Fontana dei Libri": {"n": "Fontana dei Libri", "a": "Via degli Staderari, 00186 Roma RM, Italy", "ll": [41.89846, 12.47451], "d": "書本造型的小噴泉（街道層級定位）。", "ig": true}, "Isola Tiberina": {"n": "Isola Tiberina", "a": "Lungotevere dei Pierleoni, 00186 Roma RM, Italy", "ll": [41.89074, 12.47741], "d": "台伯河中的小島。", "ig": true}, "Chiesa di San Gioacchino in Prati": {"n": "Chiesa di San Gioacchino in Prati", "a": "Piazza dei Quiriti 17, 00192 Roma RM, Italy", "ll": [41.90973, 12.46452], "d": "普拉蒂區的教堂。", "ig": true}, "Temple of Mars Ultor": {"n": "Temple of Mars Ultor", "a": "Forum of Augustus, Roma RM, Italy", "ll": [41.89548, 12.48394], "d": "奧古斯都廣場內戰神殿的三根殘柱。", "ig": true}, "Santa Maria della Pace": {"n": "Santa Maria della Pace", "a": "Vicolo della Pace, 00186 Roma RM, Italy", "ll": [41.89983, 12.47224], "d": "納沃納廣場附近的文藝復興教堂。", "ig": true}, "Quartiere Coppedè": {"n": "Quartiere Coppedè", "a": "Piazza Mincio, 00198 Roma RM, Italy", "ll": [41.91871, 12.50234], "d": "充滿折衷建築風格的住宅區，適合散步。", "ig": true}, "Museo di San Marco": {"n": "Museo di San Marco", "a": "Piazza di San Marco 3, 50121 Firenze FI, Italy", "ll": [43.77815, 11.25897], "d": "修道院改成的美術館，收藏安傑利科修士作品。", "ig": true}, "Palazzo Strozzi": {"n": "Palazzo Strozzi", "a": "Piazza degli Strozzi, 50123 Firenze FI, Italy", "ll": [43.77111, 11.25199], "d": "文藝復興宮殿，現為展覽場地。", "ig": true}, "Palazzo Pitti": {"n": "Palazzo Pitti", "a": "Piazza dei Pitti 1, 50125 Firenze FI, Italy", "ll": [43.76529, 11.24994], "d": "彼提宮，美第奇家族宮殿與美術館群。", "ig": true}, "Palazzo Gucci": {"n": "Palazzo Gucci", "a": "Piazza della Signoria 10, 50122 Firenze FI, Italy", "ll": [43.7698, 11.25518], "d": "Gucci 博物館與餐廳（Gucci Garden）。", "ig": true}, "Museo degli Innocenti": {"n": "Museo degli Innocenti", "a": "Piazza della Santissima Annunziata 12, 50121 Firenze FI, Italy", "ll": [43.77633, 11.26097], "d": "孤兒院改成的美術館。", "ig": true}, "Piazza della Repubblica 共和廣場": {"n": "Piazza della Repubblica 共和廣場", "a": "Piazza della Repubblica, 50123 Firenze FI, Italy", "ll": [43.7715, 11.25401], "d": "市中心熱鬧廣場，有復古旋轉木馬。", "ig": true}, "Officina Profumo-Farmaceutica di Santa Maria Novella": {"n": "Officina Profumo-Farmaceutica di Santa Maria Novella", "a": "Via della Scala 16, 50123 Firenze FI, Italy", "ll": [43.77411, 11.24769], "d": "百年修道院藥妝老店，香氛與保養品，可退稅。", "ig": true}, "Taddei Simone": {"n": "Taddei Simone", "a": "Via Santa Margherita 11, 50122 Firenze FI, Italy", "ll": [43.7713, 11.25706], "d": "手工皮件職人店，付現可能有優惠。", "ig": true}, "Signum": {"n": "Signum", "a": "Borgo dei Greci 40, 50122 Firenze FI, Italy", "ll": [43.76942, 11.2578], "d": "文具與明信片紀念品店。", "ig": true}, "Vatican Museums 梵蒂岡博物館": {"n": "Vatican Museums 梵蒂岡博物館", "a": "Musei Vaticani, 00120 Città del Vaticano", "ll": [41.90701, 12.45466], "d": "梵蒂岡博物館群，含西斯汀禮拜堂。", "ig": true}, "St Peter's Basilica 聖彼得大教堂": {"n": "St Peter's Basilica 聖彼得大教堂", "a": "Piazza San Pietro, 00120 Città del Vaticano", "ll": [41.90217, 12.45474], "d": "世界最大的教堂，免費參觀。", "ig": true}, "Da Nerbone": {"n": "Da Nerbone", "a": "Piazza del Mercato Centrale 47, 50123 Firenze FI, Italy", "ll": [43.77634, 11.25392], "d": "中央市場內的牛肚包名店；推薦點 Piatto 拼盤不要牛肚包，較合台灣人口味。", "ig": true}, "Mercato Centrale Firenze 中央市場": {"n": "Mercato Centrale Firenze 中央市場", "a": "Piazza del Mercato Centrale, 50123 Firenze FI, Italy", "ll": [43.77683, 11.25384], "d": "佛羅倫斯中央市場，Da Nerbone 位於其內。", "ig": true}, "Trattoria Zà Zà": {"n": "Trattoria Zà Zà", "a": "Via Rosina 2, 50123 Firenze FI, Italy", "ll": [43.77656, 11.25455], "d": "佛羅倫斯人氣牛排餐廳；@cambobo0815 反推：丁骨牛排筋多、義大利麵普通，僅甜點 Panna Cotta 好吃；但 @romafindss 大推其布丁（菜單自稱 the best in the world）。", "ig": true}, "Trattoria Dall'Oste": {"n": "Trattoria Dall'Oste", "a": "Via Luigi Alamanni 5R, 50123 Firenze FI, Italy", "ll": [43.77593, 11.24693], "d": "連鎖牛排店，中央車站附近分店；義大利麵與 Chianina 丁骨牛排（medium rare）受推，作者連吃兩天。", "ig": true}, "Acqua Al 2 藍莓牛排": {"n": "Acqua Al 2 藍莓牛排", "a": "Via della Vigna Vecchia 40r, 50122 Firenze FI, Italy", "ll": [43.77021, 11.25874], "d": "藍莓牛排（Filetto ai mirtilli）名店，幽默老闆親自推薦紅酒；無英文菜單，較少觀光客。另 @darren.memory_interest 亦推薦。", "ig": true}, "Nino and friends": {"n": "Nino and friends", "a": "Borgo San Lorenzo 26, 50123 Firenze FI, Italy", "ll": [43.77449, 11.25501], "d": "伴手禮店，店員瘋狂塞試吃。", "ig": true}, "Tempio di Adriano 哈德良神廟": {"n": "Tempio di Adriano 哈德良神廟", "a": "Piazza di Pietra, 00186 Roma RM, Italy", "ll": [41.89986, 12.47936], "d": "羅馬市區 City Walk 路線之一，僅存 11 根巨大石柱的外廊，5 分鐘打卡點。", "ig": true}, "Arena di Verona 維羅納競技場": {"n": "Arena di Verona 維羅納競技場", "a": "Piazza Brà, 37121 Verona VR, Italy", "ll": [45.43899, 10.99344], "d": "近兩千年古羅馬競技場，夏季露天歌劇節（Arena di Verona Opera Festival）場地；作者於滿月夜看《茶花女》。", "ig": true}, "Teatro Anatomico di Padova 帕多瓦大學解剖學教室": {"n": "Teatro Anatomico di Padova 帕多瓦大學解剖學教室", "a": "Via 8 Febbraio 1848 2, 35121 Padova PD, Italy", "ll": [45.40667, 11.87691], "d": "帕多瓦大學（Palazzo del Bo）內世界最古老的解剖學教室，可預約參觀；附近另有伽利略相關景點。", "ig": true}, "H-VE": {"n": "U-Visionary Venezia（飯店）", "a": "Rio Terà Lista di Spagna 121, Venezia", "ll": [45.44183, 12.32271], "ig": false}, "VCE": {"n": "馬可波羅機場 VCE", "a": "Aeroporto Marco Polo, Venezia", "ll": [45.5053, 12.3519], "ig": false}, "H-FI": {"n": "Hotel Spadai（飯店）", "a": "Via de' Martelli 10, Firenze", "ll": [43.77436, 11.25572], "ig": false}, "SMN": {"n": "Firenze S.M.Novella 車站", "a": "Firenze Santa Maria Novella", "ll": [43.7764, 11.248], "ig": false}, "H-RO": {"n": "69 Suite Boutique（飯店）", "a": "Via Nazionale 69, Roma", "ll": [41.89928, 12.49122], "ig": false}, "TERMINI": {"n": "Roma Termini 車站", "a": "Roma Termini", "ll": [41.901, 12.5016], "ig": false}, "FCO": {"n": "羅馬機場 FCO T3", "a": "Aeroporto di Fiumicino", "ll": [41.8003, 12.2389], "ig": false}, "SIENA": {"n": "西恩納（依團）", "a": "Piazza del Campo, Siena", "ll": [43.3183, 11.3317], "ig": false}, "SANGIM": {"n": "聖吉米尼亞諾（依團）", "a": "San Gimignano", "ll": [43.4677, 11.0432], "ig": false}, "CHIANTI": {"n": "奇揚第酒區（依團）", "a": "Greve in Chianti", "ll": [43.5838, 11.3168], "ig": false}}, "D": [{"d": "1/29", "w": "五", "c": "ve", "t": "抵達威尼斯・車站周邊", "s": [{"k": "VCE", "t": "13:15", "note": "落地（以機票為準）", "tr": 1}, {"k": "H-VE", "t": "~14:30", "note": "巴士到 Piazzale Roma，過 Scalzi 橋走約 10 分鐘到飯店", "tr": 1, "km": 7.42}, {"k": "Benor Maschere 面具店", "t": "16:30", "note": "走回 Scalzi 橋對岸的 Santa Croce，看職人做面具", "tr": 0, "km": 0.22}, {"k": "Trattoria Il Vagone", "t": "19:00", "note": "晚餐：威尼斯傳統菜＋海鮮，離飯店幾步路", "tr": 0, "km": 0.27}], "go": "機場 → 本島：ATVO 直達巴士約 20 分、ACTV Aerobus（5 號）約 25 分，都到 Piazzale Roma，票價約 €10。下車後步行過 Scalzi 橋到飯店。", "warn": "長途飛行第一天排輕鬆。威尼斯嘉年華官方日期 1/23–2/9，整段都在嘉年華期間。", "walk": 0.3}, {"d": "1/30", "w": "六", "c": "ve", "t": "Cannaregio → 里亞托 → 聖馬可", "s": [{"k": "H-VE", "t": "08:00", "note": "沿 Strada Nova 往東走約 20 分", "tr": 1}, {"k": "Traghetto Gondole Santa Sofia", "t": "08:30", "note": "€2 站著搭貢多拉橫渡大運河；對岸就是里亞托市場（魚市週二到週六早上才有）", "tr": 0, "km": 0.95}, {"k": "Fondaco dei Tedeschi 德國商館天台", "t": "09:30", "note": "德國商館：看建築外觀；天台目前沒有固定開放", "tr": 0, "km": 0.38}, {"k": "Teatro La Fenice 鳳凰歌劇院", "t": "10:30", "note": "鳳凰歌劇院：自助語音導覽，週末多半只開上午", "tr": 0, "km": 0.59}, {"k": "Gondola Dogana Vallaresso", "t": "12:00", "note": "在聖馬可這頭看看渡口；渡船排 2/1 搭", "tr": 0, "km": 0.26}], "go": "全程步行。Ferrovia → Santa Sofia 約 1.6 km；Santa Sofia → 里亞托橋 → Fondaco → La Fenice → 聖馬可都在 1 km 內。回程可搭 1 或 2 號水上巴士（S. Marco → Ferrovia），單程 €9.50；若會連坐好幾趟，買 24 小時票 €25 較划算。", "warn": "嘉年華開幕週末，聖馬可一帶人很多，早點出門。La Fenice 若遇彩排會暫停參觀，出發前看官網。", "walk": 1.6}, {"d": "1/31", "w": "日", "c": "tr", "t": "一日遊：帕多瓦 ＋ 維羅納", "s": [{"k": "H-VE", "t": "08:30", "note": "Santa Lucia 車站就在飯店旁", "tr": 1}, {"k": "Teatro Anatomico di Padova 帕多瓦大學解剖學教室", "t": "10:00", "note": "帕多瓦大學 Palazzo Bo：世界最古老的解剖學教室（要跟導覽）", "tr": 0, "km": 35.01}, {"k": "Arena di Verona 維羅納競技場", "t": "14:30", "note": "近兩千年的古羅馬競技場；冬天沒有歌劇，可入內參觀", "tr": 0, "km": 69.04}, {"k": "H-VE", "t": "~19:30", "note": "維羅納 → 威尼斯回飯店", "tr": 1, "km": 103.71}], "go": "威尼斯 → 帕多瓦：區間車約 26–48 分，班次很密。帕多瓦 → 維羅納：同一條鐵路往西（時間未查證，訂票時看）。維羅納 → 威尼斯：Frecciarossa 約 1 小時 11 分。從帕多瓦站到 Palazzo Bo 約 1.5 km。", "warn": "Palazzo Bo 週末的導覽要上網預約（含解剖教室的週末路線 €10，平日的歷史導覽 €8，官網頁面之間說法不一）。維羅納競技場冬季開放時間查到的說法不一致，出發前看 arena.it／visitverona.it。不想跑這麼遠的話，這天留在威尼斯逛嘉年華。", "walk": 89.8}, {"d": "2/1", "w": "一", "c": "ve", "t": "聖馬可 → 渡船 → Dorsoduro 夕陽", "s": [{"k": "H-VE", "t": "09:30", "note": "搭 1 號水上巴士沿大運河到 San Marco（約 40 分）", "tr": 1}, {"k": "Gondola Dogana Vallaresso", "t": "11:00", "note": "€2 短程貢多拉渡到對岸 Punta della Dogana", "tr": 0, "km": 1.5}, {"k": "Ponte dell'Accademia 學院橋", "t": "16:45", "note": "學院橋：日落約 17:15，拍大運河與貢多拉", "tr": 0, "km": 0.66}, {"k": "H-VE", "t": "18:00", "note": "Accademia 站搭 1／2 號回 Ferrovia", "tr": 1, "km": 1.26}], "go": "一早搭 1 號船慢慢看兩岸宮殿；回程同樣搭船。今天搭兩次以上就買 24 小時票（€25）。", "warn": "渡船時段查到的說法是上午到下午 2 點左右，依季節變，所以排在上午。中午到下午在 Dorsoduro 自由逛（安康聖母大殿就在渡口旁）。晚上整理行李，明天換城市。", "walk": 0.9}, {"d": "2/2", "w": "二", "c": "fi", "t": "火車 → 佛羅倫斯・大教堂周邊", "s": [{"k": "H-VE", "t": "11:00", "note": "退房", "tr": 1}, {"k": "SMN", "t": "~15:20", "note": "威尼斯 → 佛羅倫斯，高鐵約 2 小時 15 分", "tr": 1, "km": 203.79}, {"k": "H-FI", "t": "15:45", "note": "入住（大教堂旁）", "tr": 1, "km": 0.66}, {"k": "Piazza del Duomo 佛羅倫斯主教座堂廣場", "t": "16:30", "note": "先看大教堂外觀", "tr": 0, "km": 0.22}, {"k": "Piazza della Repubblica 共和廣場", "t": "17:15", "note": "復古旋轉木馬", "tr": 0, "km": 0.3}, {"k": "Palazzo Strozzi", "t": "17:30", "note": "文藝復興宮殿，看當期展覽", "tr": 0, "km": 0.17}, {"k": "Trattoria Zà Zà", "t": "19:30", "note": "晚餐（建議先訂位）", "tr": 0, "km": 0.64}, {"k": "Giunti Odeon Libreria e Cinema", "t": "21:00", "note": "百年電影院＋書店；有興趣就看晚場", "tr": 0, "km": 0.65}], "go": "火車：Trenitalia Frecciarossa 或 Italo，Venezia S. Lucia → Firenze S.M.N.，越早訂越便宜；13:05 那班是先前規劃的參考時刻，以訂到的車次為準。車站到飯店步行約 10 分。下午全程步行，範圍在 1 km 內。", "warn": "IG 拍的大教堂廣場 22:00 現場演出、領主廣場週二 22:00 管弦樂，多半是夏季活動，2 月不一定有。", "walk": 2.3}, {"d": "2/3", "w": "三", "c": "fi", "t": "烏菲茲 → 領主廣場 → Santa Croce", "s": [{"k": "烏菲茲美術館 Uffizi Galleries", "t": "08:15", "note": "預約第一場", "tr": 0}, {"k": "海神噴泉飲水機", "t": "11:45", "note": "海神像後方牆上的免費飲水機（左氣泡、右一般）", "tr": 0, "km": 0.16}, {"k": "Piazza della Signoria 領主廣場", "t": "11:50", "note": "領主廣場", "tr": 0, "km": 0.01}, {"k": "Palazzo Gucci", "t": "12:15", "note": "Gucci 博物館（2026 年 4 月重新開幕）", "tr": 0, "km": 0.06}, {"k": "Signum", "t": "13:30", "note": "文具、明信片", "tr": 0, "km": 0.21}, {"k": "Taddei Simone", "t": "14:30", "note": "手工皮件職人", "tr": 0, "km": 0.22}, {"k": "Zecchi Colori Belle Arti", "t": "15:00", "note": "百年畫材店", "tr": 0, "km": 0.08}, {"k": "Acqua Al 2 藍莓牛排", "t": "19:30", "note": "晚餐：藍莓牛排（先訂位）", "tr": 0, "km": 0.25}, {"k": "Vivoli", "t": "21:00", "note": "飯後 Affogato", "tr": 0, "km": 0.11}], "go": "全程步行，最遠的兩點相距不到 1 km。", "warn": "烏菲茲週一休館，所以排週三。Zecchi 這類小店冬天也可能臨時休息。", "walk": 1.4}, {"d": "2/4", "w": "四", "c": "fi", "t": "聖馬可修道院 → 中央市場", "s": [{"k": "Museo di San Marco", "t": "08:30", "note": "安傑利科修士壁畫（只開到 13:50）", "tr": 0}, {"k": "Museo degli Innocenti", "t": "10:30", "note": "步行 5 分，孤兒院改建的美術館", "tr": 0, "km": 0.26}, {"k": "Da Nerbone", "t": "12:30", "note": "中央市場一樓：點 Piatto 拼盤（13:00 前到，賣完就沒了）", "tr": 0, "km": 0.57}, {"k": "Mercato Centrale Firenze 中央市場", "t": "13:15", "note": "二樓美食街逛逛", "tr": 0, "km": 0.05}, {"k": "Nino and friends", "t": "14:30", "note": "伴手禮、試吃", "tr": 0, "km": 0.28}, {"k": "Giotto Pizzeria", "t": "19:30", "note": "晚餐：拿坡里披薩", "tr": 0, "km": 0.36}], "go": "全程步行，都在飯店北邊 1 km 內，下午可以回飯店休息。", "warn": "Da Nerbone 週一到週六 8:00–15:00，週日休息，所以排今天中午。明天一早要集合，早點睡。", "walk": 2.0}, {"d": "2/5", "w": "五", "c": "tr", "t": "托斯卡尼一日遊（KKday 團）", "s": [{"k": "SMN", "t": "~08:00", "note": "集合（地點以憑證為準）", "tr": 1}, {"k": "SIENA", "t": "上午", "note": "常見行程", "tr": 0, "km": 51.38}, {"k": "SANGIM", "t": "中午", "note": "", "tr": 0, "km": 28.62}, {"k": "CHIANTI", "t": "下午", "note": "酒莊", "tr": 0, "km": 25.56}, {"k": "H-FI", "t": "~19:00", "note": "回佛羅倫斯", "tr": 1, "km": 21.75}], "go": "跟團，交通由團負責。", "warn": "IG 上的 Antica Macelleria Cecchini（Panzano in Chianti 的肉舖餐廳）要自己開車或包車，跟團排不進。它的 Solociccia 依 Michelin 只開午餐，固定菜單，電話預約 +39 055 852020。", "walk": 70.4}, {"d": "2/6", "w": "六", "c": "fi", "t": "老橋 → 碧提宮 → 米開朗基羅廣場夕陽", "s": [{"k": "Ponte Vecchio 佛羅倫斯老橋", "t": "09:00", "note": "看橋中央的雕像", "tr": 0}, {"k": "Palazzo Pitti", "t": "09:30", "note": "碧提宮＋波波里花園", "tr": 0, "km": 0.47}, {"k": "Piazzale Michelangelo 米開朗基羅廣場", "t": "17:00", "note": "夕陽約 17:25", "tr": 0, "km": 1.23}, {"k": "Trattoria Dall'Oste", "t": "19:30", "note": "除夕大餐：Chianina 丁骨牛排（先訂位）", "tr": 0, "km": 2.03}], "go": "老橋 → 碧提宮步行 5 分。碧提宮 → 米開朗基羅廣場步行約 25 分（上坡），或搭 12／13 號公車。晚餐從廣場搭公車回市區，到車站附近的 Dall'Oste。", "warn": "今天是農曆除夕。碧提宮週一休館，週六可以去。", "walk": 4.9}, {"d": "2/7", "w": "日", "c": "ro", "t": "佛羅倫斯 → 羅馬・許願池夜景", "s": [{"k": "Officina Profumo-Farmaceutica di Santa Maria Novella", "t": "09:30", "note": "百年修道院藥妝，週日 9:30–20:00，可退稅", "tr": 0}, {"k": "H-FI", "t": "11:30", "note": "退房", "tr": 1, "km": 0.65}, {"k": "SMN", "t": "13:43", "note": "佛羅倫斯 → 羅馬，高鐵約 1 小時 40 分", "tr": 1, "km": 0.66}, {"k": "H-RO", "t": "16:00", "note": "入住", "tr": 1, "km": 232.03}, {"k": "Palazzo Poli", "t": "18:30", "note": "許願池背後的宮殿（就是噴泉的立面）", "tr": 0, "km": 0.69}, {"k": "Trevi Fountain 特雷維噴泉", "t": "18:45", "note": "夜景；外圍拍照免費", "tr": 0, "km": 0.06}, {"k": "RoofTop Lounge at Hotel Fontana", "t": "19:15", "note": "Hotel Fontana 屋頂酒吧看噴泉（冬季有無營業未查證）", "tr": 0, "km": 0.08}, {"k": "La Panetteria", "t": "20:00", "note": "晚餐：地道羅馬菜", "tr": 0, "km": 0.09}], "go": "火車 Firenze S.M.N. → Roma Termini，13:43 是先前規劃的參考時刻，以訂到的車次為準。Termini → 飯店步行約 10 分。飯店 → 許願池步行約 15 分。", "warn": "每月第一個週日國家博物館免費，人多；今天只排戶外。許願池靠近池邊的區域 9:00–22:00 要付 €2，站在外圍免費。", "walk": 0.3}, {"d": "2/8", "w": "一", "c": "ro", "t": "古羅馬一日", "s": [{"k": "Colosseum 羅馬競技場", "t": "08:30", "note": "預約時段（官網 ticketing.colosseo.it）", "tr": 0}, {"k": "Roman Forum 羅馬廣場", "t": "10:30", "note": "同一張票", "tr": 0, "km": 0.71}, {"k": "Temple of Mars Ultor", "t": "12:30", "note": "沿帝國廣場大道看奧古斯都廣場的戰神殿殘柱", "tr": 0, "km": 0.33}, {"k": "Altare della Patria 維托里亞諾", "t": "13:00", "note": "搭電梯上頂樓看全景", "tr": 0, "km": 0.11}, {"k": "Saporizzo", "t": "14:00", "note": "午餐：夾餡披薩（有無麩質選項）", "tr": 0, "km": 0.18}, {"k": "Lupa Capitolina", "t": "16:00", "note": "卡比托利歐博物館：母狼哺嬰像", "tr": 0, "km": 0.21}, {"k": "Portico of Octavia", "t": "17:30", "note": "猶太區", "tr": 0, "km": 0.38}, {"k": "Isola Tiberina", "t": "18:00", "note": "台伯河中的小島", "tr": 0, "km": 0.19}, {"k": "Trattoria Da Enzo al 29", "t": "19:30", "note": "晚餐（過橋就到；常排隊）", "tr": 0, "km": 0.29}], "go": "飯店 → 競技場步行約 15 分（或地鐵 B 線 Cavour → Colosseo 一站）。其餘全程步行，往西一路走到台伯河。", "warn": "週一很多美術館休館（博爾蓋塞、聖天使城堡等），今天排古蹟剛好。附近的 Li Rioni（披薩）可當晚餐備案。", "walk": 3.1}, {"d": "2/9", "w": "二", "c": "ro", "t": "梵蒂岡 → 聖天使城堡 → Coronari 街", "s": [{"k": "Vatican Museums 梵蒂岡博物館", "t": "08:00", "note": "預約第一場", "tr": 0}, {"k": "Sistine Chapel 西斯汀禮拜堂", "t": "10:30", "note": "西斯汀禮拜堂（館內參觀路線的最後一段，禁止拍照）", "tr": 0, "km": 0.46}, {"k": "Old Bridge Gelateria", "t": "12:00", "note": "出博物館就在旁邊：冰淇淋", "tr": 0, "km": 0.43}, {"k": "St Peter's Basilica 聖彼得大教堂", "t": "12:30", "note": "沿城牆走 15 分到聖彼得大教堂", "tr": 0, "km": 0.49}, {"k": "Pastevere", "t": "14:15", "note": "午餐：Carbonara、慢燉肉醬寬麵", "tr": 0, "km": 0.68}, {"k": "Castel Sant'Angelo 聖天使城堡", "t": "15:45", "note": "頂樓看夕陽", "tr": 0, "km": 1.0}, {"k": "Ponte Sant'Angelo 聖天使橋", "t": "17:45", "note": "天使橋夜色", "tr": 0, "km": 0.13}, {"k": "Ostevia", "t": "18:00", "note": "Coronari 街小吃", "tr": 0, "km": 0.35}, {"k": "Supplizio", "t": "18:30", "note": "炸米球", "tr": 0, "km": 0.38}, {"k": "Santa Maria della Pace", "t": "19:00", "note": "外觀", "tr": 0, "km": 0.45}, {"k": "La Montecarlo", "t": "19:30", "note": "晚餐：披薩", "tr": 0, "km": 0.28}], "go": "飯店 → 梵蒂岡：地鐵 A 線 Repubblica → Ottaviano（約 15 分）或計程車。之後全程步行，往東過天使橋回市中心。回飯店搭 40／64 號公車到 Via Nazionale。", "warn": "梵蒂岡博物館週日、2/11 休館，所以排週二。聖天使城堡官方售票網站列週二到週日開放。今天是嘉年華最後一天（Martedì Grasso）。", "walk": 6.0}, {"d": "2/10", "w": "三", "c": "ro", "t": "萬神殿 → 納沃納 → 鮮花廣場", "s": [{"k": "Tempio di Adriano 哈德良神廟", "t": "08:45", "note": "哈德良神廟殘柱，5 分鐘拍照", "tr": 0}, {"k": "Chiesa di Sant'Ignazio di Loyola 聖依納爵堂", "t": "09:00", "note": "看天花板錯覺畫、€1 鏡子", "tr": 0, "km": 0.09}, {"k": "Tazza d'Oro 金杯咖啡", "t": "09:45", "note": "金杯咖啡", "tr": 0, "km": 0.2}, {"k": "Pantheon 萬神殿", "t": "10:15", "note": "萬神殿", "tr": 0, "km": 0.12}, {"k": "Giolitti", "t": "11:00", "note": "老牌冰淇淋", "tr": 0, "km": 0.27}, {"k": "Booktique", "t": "11:20", "note": "書店", "tr": 0, "km": 0.11}, {"k": "Sant'Eustachio Caffè", "t": "11:45", "note": "修女咖啡", "tr": 0, "km": 0.37}, {"k": "Fontana dei Libri", "t": "12:05", "note": "書本噴泉", "tr": 0, "km": 0.08}, {"k": "Sant'Ivo alla Sapienza", "t": "12:10", "note": "波羅米尼螺旋頂（修復後重開，開放時間要再確認）", "tr": 0, "km": 0.05}, {"k": "Osteria da Fortunata", "t": "12:45", "note": "午餐：手工 Amatriciana／Carbonara", "tr": 0, "km": 0.06}, {"k": "La Nuova Piazzetta Navona", "t": "—", "note": "備案：青醬蛤蜊麵", "tr": 0, "km": 0.04}, {"k": "Piazza Navona 納沃納廣場", "t": "14:00", "note": "納沃納廣場", "tr": 0, "km": 0.03}, {"k": "Fontana dei Quattro Fiumi 四河噴泉", "t": "14:15", "note": "貝尼尼四河噴泉", "tr": 0, "km": 0.21}, {"k": "TWO SIZE", "t": "15:00", "note": "開心果提拉米蘇", "tr": 0, "km": 0.21}, {"k": "I Pizzicaroli", "t": "15:30", "note": "街頭小吃", "tr": 0, "km": 0.12}, {"k": "Dar Filettaro a Santa Barbara", "t": "17:30", "note": "炸鱈魚（傍晚才開，週日休）", "tr": 0, "km": 0.54}, {"k": "Roscioli Salumeria", "t": "19:30", "note": "晚餐：冷盤配酒（一定要訂位）", "tr": 0, "km": 0.06}], "go": "全程步行，整天範圍大約 1 × 0.7 km。早上從飯店搭 40／64 號公車到 Largo Argentina，或走路約 25 分。", "warn": "點很多但都很近，挑喜歡的進去就好。今天是聖灰星期三，教堂有彌撒時安靜參觀。", "walk": 3.3}, {"d": "2/11", "w": "四", "c": "ro", "t": "博爾蓋塞 → 人民廣場 → 西班牙階梯", "s": [{"k": "Galleria Borghese", "t": "09:00", "note": "預約時段（2 小時）", "tr": 0}, {"k": "Villa Borghese", "t": "11:15", "note": "公園，湖邊可划船", "tr": 0, "km": 0.77}, {"k": "Villa Giulia", "t": "12:00", "note": "伊特魯里亞博物館", "tr": 0, "km": 0.57}, {"k": "Bar Della Musa", "t": "13:30", "note": "Hotel Locarno 的酒吧", "tr": 0, "km": 1.0}, {"k": "La Vita è Un Mozzico", "t": "14:00", "note": "午餐：白披薩三明治（秤重）", "tr": 0, "km": 0.18}, {"k": "Fontana della Dea Roma", "t": "14:45", "note": "人民廣場", "tr": 0, "km": 0.15}, {"k": "All'Antico Vinaio", "t": "—", "note": "備案：大份三明治", "tr": 0, "km": 0.22}, {"k": "Canova Tadolini", "t": "15:15", "note": "雕像工作室咖啡廳", "tr": 0, "km": 0.18}, {"k": "Spanish Steps 西班牙階梯", "t": "16:00", "note": "西班牙階梯", "tr": 0, "km": 0.47}, {"k": "Palazzo Zuccari 祖卡里宮", "t": "16:20", "note": "怪獸嘴大門", "tr": 0, "km": 0.11}, {"k": "Pompi", "t": "16:45", "note": "提拉米蘇", "tr": 0, "km": 0.28}, {"k": "Pastificio Guerra", "t": "17:00", "note": "現煮外帶麵", "tr": 0, "km": 0.01}, {"k": "Caffè Teichner", "t": "17:30", "note": "冰咖啡", "tr": 0, "km": 0.41}, {"k": "Schostal Originals", "t": "17:45", "note": "百年睡衣店", "tr": 0, "km": 0.08}, {"k": "Mercato delle Stampe", "t": "18:00", "note": "古董版畫攤（白天才擺）", "tr": 0, "km": 0.12}, {"k": "Osteria Barberini", "t": "19:30", "note": "晚餐：松露燉飯（價位偏高）", "tr": 0, "km": 0.94}], "go": "飯店 → 博爾蓋塞美術館：910 號公車，或計程車約 10 分。之後一路往南走回市中心，整天下坡。", "warn": "博爾蓋塞週一休館；梵蒂岡博物館今天休館。Mercato delle Stampe 只有白天營業，晚了可能收攤，早點到。", "walk": 7.1}, {"d": "2/12", "w": "五", "c": "ro", "t": "鮮花廣場早市 → 特拉斯提弗列 → 阿文提諾夕陽", "s": [{"k": "Campo de' Fiori 鮮花廣場", "t": "09:00", "note": "早市", "tr": 0}, {"k": "Antico Forno Roscioli", "t": "09:30", "note": "早餐：現烤披薩", "tr": 0, "km": 0.21}, {"k": "Limon'è", "t": "10:00", "note": "檸檬雪酪", "tr": 0, "km": 0.23}, {"k": "Basilica di Sant'Andrea della Valle", "t": "10:15", "note": "巴洛克教堂", "tr": 0, "km": 0.16}, {"k": "Largo di Torre Argentina 托雷阿根廷廣場", "t": "10:45", "note": "神廟遺址＋貓", "tr": 0, "km": 0.2}, {"k": "Galleria Spada", "t": "11:30", "note": "波羅米尼透視迴廊（週二休）", "tr": 0, "km": 0.45}, {"k": "Piazza Trilussa", "t": "12:45", "note": "走 Ponte Sisto 過河", "tr": 0, "km": 0.31}, {"k": "Tonnarello", "t": "13:00", "note": "午餐：Cacio e pepe", "tr": 0, "km": 0.23}, {"k": "Bocca della Verità 真理之口", "t": "15:30", "note": "真理之口（傍晚就關門）", "tr": 0, "km": 1.03}, {"k": "Parco Savello 橘園", "t": "16:45", "note": "橘園：夕陽約 17:35", "tr": 0, "km": 0.36}, {"k": "馬爾他騎士團鑰匙孔", "t": "17:45", "note": "鑰匙孔看聖彼得圓頂", "tr": 0, "km": 0.32}, {"k": "Felice a Testaccio", "t": "19:30", "note": "晚餐：Cacio e pepe 名店（一定要訂位）", "tr": 0, "km": 0.5}], "go": "飯店 → 鮮花廣場：40／64 號公車。之後全程步行，往南沿台伯河走到 Testaccio（約 4 km）。回飯店搭計程車，或地鐵 B 線 Piramide → Cavour。", "warn": "想看 Trilussa 的街頭音樂，晚上 8 點後再回來。", "walk": 5.2}, {"d": "2/13", "w": "六", "c": "ro", "t": "許願池清晨 → 奎里納萊 → 巴貝里尼", "s": [{"k": "Trevi Fountain 特雷維噴泉", "t": "07:45", "note": "清晨人少；9 點前不用買票", "tr": 0}, {"k": "L'Antico Forno di Fontana di Trevi", "t": "08:15", "note": "早餐", "tr": 0, "km": 0.04}, {"k": "Vicus Caprarius 水之城地下遺址", "t": "10:00", "note": "地下水道遺址，約 €4", "tr": 0, "km": 0.09}, {"k": "Galleria Doria Pamphilj", "t": "10:45", "note": "私人宮殿美術館（要預約時段）", "tr": 0, "km": 0.34}, {"k": "Palazzo Sciarra", "t": "12:15", "note": "外觀", "tr": 0, "km": 0.23}, {"k": "Spaghetteria l'Archetto", "t": "12:30", "note": "午餐：平價義大利麵", "tr": 0, "km": 0.13}, {"k": "Palazzo Barberini", "t": "14:30", "note": "國家古代藝術畫廊", "tr": 0, "km": 0.73}, {"k": "Chiesa di San Carlino alle Quattro Fontane", "t": "16:30", "note": "波羅米尼小教堂", "tr": 0, "km": 0.3}, {"k": "Mizio's", "t": "17:30", "note": "走回 Monti：街頭小吃", "tr": 0, "km": 0.68}, {"k": "Osteria il Riposto", "t": "19:30", "note": "晚餐：牛排、義大利麵（飯店旁）", "tr": 0, "km": 0.61}], "go": "全程步行，飯店 → 許願池約 15 分，下午往東走回飯店。", "warn": "Doria Pamphilj 的開放日在不同來源說法不一，要先在官網訂時段，訂不到就跟 2/14 對調。備案餐廳：Trattoria al Moro、La Pesceria Barberini（海鮮）。", "walk": 4.1}, {"d": "2/14", "w": "日", "c": "ro", "t": "最後半天：Villa Torlonia → Coppedè → 機場", "s": [{"k": "Regoli Pasticceria", "t": "08:30", "note": "早餐：百年生乳包（Esquilino）", "tr": 0}, {"k": "H-RO", "t": "09:30", "note": "退房，行李寄放", "tr": 1, "km": 0.94}, {"k": "Serra Moresca", "t": "10:15", "note": "Villa Torlonia 的摩爾式溫室（冬季約 10–16 點，週一休）", "tr": 0, "km": 2.48}, {"k": "Quartiere Coppedè", "t": "11:45", "note": "童話風住宅區", "tr": 0, "km": 1.14}, {"k": "Ristorante il Fellini", "t": "13:00", "note": "午餐（週日營業未查證）", "tr": 0, "km": 1.27}, {"k": "TERMINI", "t": "17:15", "note": "Leonardo Express → 機場約 32 分，€14", "tr": 1, "km": 1.14}, {"k": "FCO", "t": "17:50", "note": "T3 報到（20:50 起飛，以機票為準）", "tr": 1, "km": 24.47}], "go": "飯店 → Villa Torlonia：計程車約 10 分，或 Termini 搭公車北上。Coppedè 在 Villa Torlonia 西北邊約 1 km，可步行。回飯店拿行李再走到 Termini。", "warn": "時間緊的話，跳過 Coppedè。退稅單在 FCO 辦。", "walk": 3.1}], "left": [{"k": "Antica Macelleria Cecchini", "why": "在 Panzano in Chianti，要自己開車或包車（見 2/5 說明）"}, {"k": "Trattoria al Moro", "why": "2/13 的午餐備案"}, {"k": "Osteria Bonelli", "why": "在羅馬東邊 Centocelle，離其他點都遠"}, {"k": "Biblioteca Alessandrina", "why": "大學圖書館，一般觀光客能不能進去沒查到"}, {"k": "La Pesceria Barberini", "why": "2/13 的晚餐備案"}, {"k": "Trattoria Vecchia Roma", "why": "飯店附近（Esquilino）的晚餐備案"}, {"k": "Li Rioni", "why": "2/8 的晚餐備案（競技場旁）"}, {"k": "Chiesa di San Gioacchino in Prati", "why": "在 Prati 北邊，2/9 時間夠可以從聖天使城堡往北走約 1 km"}]};
+const {P,D,left}=DATA;
+const COL={ve:'#0b7480',fi:'#b8521a',ro:'#a1232a',tr:'#5f6e1f'};
+const CITY={ve:'威尼斯',fi:'佛羅倫斯',ro:'羅馬',tr:'城外一日遊'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=d=>'day-'+d.split('/').map(x=>x.padStart(2,'0')).join('');
+const gq=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n.replace(/[（(].*$/,'')+' '+p.a);
+const DAYPAL=['#0b7480','#c2410c','#7c3aed','#15803d','#be185d','#1d4ed8','#a16207','#0f766e'];
+
+/* strip */
+document.getElementById('strip').innerHTML=D.map(d=>`<a href="#${id(d.d)}" style="background:${COL[d.c]}">${d.d}<small>${d.w}</small></a>`).join('');
+
+/* svg map */
+function svgMap(pts,opt){
+  const W=600,H=opt.h||420,pad=34;
+  const lat0=pts.reduce((s,p)=>s+p.ll[0],0)/pts.length,k=Math.cos(lat0*Math.PI/180);
+  const xs=pts.map(p=>p.ll[1]*k),ys=pts.map(p=>-p.ll[0]);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const span=Math.max((x1-x0)/(W-2*pad),(y1-y0)/(H-2*pad),0.0009/(W-2*pad)*6);
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const P2=p=>[W/2+(p.ll[1]*k-cx)/span,H/2+(-p.ll[0]-cy)/span];
+  // scale bar
+  const mpp=span*111320; let bar=[50,100,200,250,500,1000,2000,5000,10000,20000,50000].find(m=>m/mpp>70)||50000;
+  const bl=bar/mpp, bt=bar>=1000?(bar/1000)+' km':bar+' m';
+  let g='';
+  for(let i=1;i<6;i++){g+=`<line x1="${i*W/6}" y1="0" x2="${i*W/6}" y2="${H}" stroke="currentColor" stroke-opacity=".06"/>`}
+  for(let i=1;i<4;i++){g+=`<line x1="0" y1="${i*H/4}" x2="${W}" y2="${i*H/4}" stroke="currentColor" stroke-opacity=".06"/>`}
+  g+=`<g transform="translate(${W-bl-16},${H-16})"><line x1="0" y1="0" x2="${bl}" y2="0" stroke="currentColor" stroke-width="3" stroke-opacity=".55"/><text x="${bl/2}" y="-6" text-anchor="middle" fill="currentColor" fill-opacity=".7" style="font-size:12px">${bt}</text></g>`;
+  g+=`<text x="12" y="20" fill="currentColor" fill-opacity=".45" style="font-size:12px">N ↑</text>`;
+  return {W,H,P2,g};
+}
+function dayMap(d,di){
+  const hk={ve:'H-VE',fi:'H-FI',ro:'H-RO'}[d.c];
+  const keep=d.s.map(s=>!hk||Math.abs(P[s.k].ll[0]-P[hk].ll[0])+Math.abs(P[s.k].ll[1]-P[hk].ll[1])<0.05);
+  const idx=d.s.map((s,i)=>i).filter(i=>keep[i]);
+  const pts=idx.map(i=>P[d.s[i].k]);
+  const {W,H,P2,g}=svgMap(pts,{});
+  const xy=pts.map(P2);
+  let lines='';
+  for(let j=1;j<xy.length;j++){const i=idx[j];
+    const tr=d.s[i].tr||d.s[idx[j-1]].tr;
+    lines+=`<line x1="${xy[j-1][0].toFixed(1)}" y1="${xy[j-1][1].toFixed(1)}" x2="${xy[j][0].toFixed(1)}" y2="${xy[j][1].toFixed(1)}" stroke="${COL[d.c]}" stroke-width="${tr?2:3}" stroke-dasharray="${tr?'5 6':''}" stroke-opacity="${tr?.55:.75}" stroke-linecap="round"/>`;
+  }
+  // draw pins; duplicate positions (hotel twice) offset
+  let pins='';const placed=[];
+  xy.forEach((p,j)=>{const i=idx[j];
+    const key=d.s[i].k;
+    let q=[p[0],p[1]],tries=0;
+    while(placed.some(o=>Math.hypot(o[0]-q[0],o[1]-q[1])<22)&&tries<12){const a=tries*2.4;q=[p[0]+Math.cos(a)*(14+tries*2),p[1]+Math.sin(a)*(14+tries*2)];tries++}
+    placed.push(q);const dx=q[0]-p[0];p=[p[0],q[1]];
+    const hotel=key.startsWith('H-');
+    const c=COL[d.c];
+    const shape=hotel?`<rect x="-11" y="-11" width="22" height="22" rx="3" transform="rotate(45)" fill="#fff" stroke="${c}" stroke-width="3"/>`:
+      `<circle r="12" fill="${d.s[i].tr?'#fff':c}" stroke="${c}" stroke-width="2.5"/>`;
+    pins+=`<g class="pt" data-i="${i}" transform="translate(${(p[0]+dx).toFixed(1)},${p[1].toFixed(1)})" style="cursor:pointer">${shape}<text text-anchor="middle" dy="4.2" fill="${hotel||d.s[i].tr?c:'#fff'}">${i+1}</text><title>${esc(P[key].n)}</title></g>`;
+  });
+  return `<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d.d+' 路線圖')}" style="color:var(--ink)">${g}${lines}${pins}</svg>`;
+}
+function gLinks(d){
+  // walking route links, chunked to 10 points
+  const pts=d.s.filter(s=>!s.tr||s.k.startsWith('H-')).map(s=>P[s.k].ll.join(','));
+  const uniq=pts.filter((p,i)=>p!==pts[i-1]);
+  const out=[];for(let i=0;i<uniq.length-1;i+=9){out.push(uniq.slice(i,i+10))}
+  const mode=d.c==='tr'?'transit':'walking';
+  return out.map((c,j)=>`<a class="btn" href="https://www.google.com/maps/dir/${c.join('/')}/data=!4m2!4m1!3e${mode==='walking'?2:3}" target="_blank" rel="noopener">Google 地圖路線${out.length>1?` ${j+1}/${out.length}`:''}</a>`).join('');
+}
+const leg=km=>km==null?'':km<1?`↓ 直線 ${Math.round(km*1000)} m・走約 ${Math.max(1,Math.round(km*1.3/4.5*60))} 分`:km<8?`↓ 直線 ${km.toFixed(1)} km・走約 ${Math.round(km*1.3/4.5*60)} 分`:`↓ 約 ${Math.round(km)} km（搭車）`;
+document.getElementById('days').innerHTML=D.map((d,di)=>{
+  const c=COL[d.c];
+  const igN=d.s.filter(s=>P[s.k].ig).length;
+  const list=d.s.map((s,i)=>{const p=P[s.k];return `<li data-i="${i}" class="${s.tr?'trn':''}">
+   <span class="pin">${i+1}</span><span class="tm">${esc(s.t)}</span>
+   <div><div class="nm"><a href="${gq(p)}" target="_blank" rel="noopener">${esc(p.n)}</a>${p.ig?'<span class="ig">IG</span>':''}</div>
+   ${s.note?`<div class="nt">${esc(s.note)}</div>`:''}
+   ${p.ig&&p.d?`<div class="nt" style="opacity:.8">IG：${esc(p.d)}</div>`:''}
+   ${i<d.s.length-1&&!(d.s[i+1].tr||s.tr)?`<div class="leg">${leg(d.s[i+1].km)}</div>`:''}</div></li>`}).join('');
+  return `<article class="day" id="${id(d.d)}" style="--cc:${c}">
+   <div class="dh"><div class="dnum">${d.d}<small>週${d.w}</small></div><h2>${esc(d.t)}</h2><span class="tag">${CITY[d.c]}</span></div>
+   <div class="grid">
+    <div class="mapbox">${dayMap(d,di)}
+     <div class="maplinks">${gLinks(d)}</div>
+     <div class="meta">${igN} 個 IG 點${d.c!=='tr'?`・當天步行約 ${d.walk} km（直線距離 ×1.3 估算）`:''}。實線＝步行，虛線＝搭車；機場、前一個城市這類遠的點不畫在圖上。點地圖上的號碼可對照清單。</div></div>
+    <div><ol class="stops">${list}</ol>
+     <div class="box"><b>交通</b>${esc(d.go)}</div>
+     ${d.warn?`<div class="box w"><b>注意</b>${esc(d.warn)}</div>`:''}</div>
+   </div></article>`}).join('');
+
+/* map <-> list highlight */
+document.querySelectorAll('.day').forEach(a=>{
+  const on=i=>{a.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'));a.querySelectorAll('.pt').forEach(x=>x.style.opacity=i==null||x.dataset.i==i?1:.35);if(i!=null)a.querySelector(`li[data-i="${i}"]`)?.classList.add('on')};
+  a.querySelectorAll('.pt').forEach(p=>p.addEventListener('click',()=>{on(p.dataset.i);const li=a.querySelector(`li[data-i="${p.dataset.i}"]`);if(matchMedia('(max-width:860px)').matches)li?.scrollIntoView({block:'center'})}));
+  a.querySelectorAll('ol.stops li').forEach(li=>{li.addEventListener('mouseenter',()=>on(li.dataset.i));li.addEventListener('mouseleave',()=>on(null))});
+});
+
+/* overview maps */
+const OV=[['ve','威尼斯','1/29–2/2'],['fi','佛羅倫斯','2/2–2/7'],['ro','羅馬','2/7–2/14']];
+document.getElementById('over').innerHTML=OV.map(([c,n,r])=>{
+  const days=D.filter(d=>d.c===c);
+  const hk0={ve:'H-VE',fi:'H-FI',ro:'H-RO'}[c],near=p=>Math.abs(p.ll[0]-P[hk0].ll[0])+Math.abs(p.ll[1]-P[hk0].ll[1])<0.12;
+  const items=[];days.forEach((d,j)=>d.s.forEach(s=>{if(P[s.k].ig&&near(P[s.k]))items.push({p:P[s.k],col:DAYPAL[j%DAYPAL.length],d:d.d})}));
+  const hk={ve:'H-VE',fi:'H-FI',ro:'H-RO'}[c];
+  const all=[...items.map(x=>x.p),P[hk]];
+  const {W,H,P2,g}=svgMap(all,{h:440});
+  let dots=items.map(x=>{const [a,b]=P2(x.p);return `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="6.5" fill="${x.col}" stroke="#fff" stroke-width="1.5"><title>${esc(x.d+' '+x.p.n)}</title></circle>`}).join('');
+  const [hx,hy]=P2(P[hk]);
+  dots+=`<rect x="${hx-9}" y="${hy-9}" width="18" height="18" rx="2" transform="rotate(45 ${hx} ${hy})" fill="#fff" stroke="${COL[c]}" stroke-width="3"><title>${esc(P[hk].n)}</title></rect>`;
+  return `<div class="ocard"><h3 style="color:${COL[c]}">${n} <span style="font-weight:500;font-size:14px;color:var(--mut)">${r}</span></h3>
+   <svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} 分區圖" style="color:var(--ink)">${g}${dots}</svg>
+   <div class="keys">${days.map((d,j)=>`<a href="#${id(d.d)}" style="text-decoration:none"><b style="background:${DAYPAL[j%DAYPAL.length]}"></b>${d.d} ${esc(d.t.split('・')[0].split(' → ')[0])}</a>`).join('')}</div></div>`}).join('');
+
+/* transport table */
+const T=[
+ ['VCE 機場 → 威尼斯本島','ATVO 直達巴士／ACTV Aerobus 5 號 → Piazzale Roma','約 20／25 分','約 €10（未見 2026 官方票價）','再走約 10 分過 Scalzi 橋到飯店；ACTV 天數票一般不能搭機場巴士'],
+ ['威尼斯島內','ACTV 水上巴士','—','單程 €9.50（75 分）；24h €25、48h €35、72h €45','1 號線沿大運河慢慢開；票從第一次刷卡開始算'],
+ ['渡大運河','Traghetto 站立貢多拉（Santa Sofia、Dogana 等）','2–5 分','遊客 €2（有舊資料寫 €4）','現金準備零錢；營運時段依季節'],
+ ['威尼斯 → 帕多瓦','Trenitalia 區間車','約 26–48 分','訂票時看','班次很密'],
+ ['帕多瓦 → 維羅納','區間車／高鐵','未查證','訂票時看','同一條鐵路往西'],
+ ['維羅納 → 威尼斯','Frecciarossa','約 1h11','訂票時看','區間快車約 1h28'],
+ ['威尼斯 → 佛羅倫斯（2/2）','Frecciarossa／Italo','約 2h05–2h15','早訂較便宜','S. Lucia 車站在飯店旁'],
+ ['佛羅倫斯市內','步行為主；米開朗基羅廣場可搭 12／13 號公車','—','單程票價未查證','市中心景點幾乎都在 1.5 km 內'],
+ ['佛羅倫斯 → 羅馬（2/7）','Frecciarossa／Italo','約 1h35–1h40','早訂較便宜','到 Roma Termini，走 10 分到飯店'],
+ ['羅馬市內','地鐵 A／B 線、公車 40／64 號（Via Nazionale ↔ 梵蒂岡方向）','—','BIT 單程 €1.50／100 分（ATAC 官網；2026 年中曾規劃漲到 €2，是否實施未查證）','上車要打票，逃票罰款 €100–500'],
+ ['羅馬 → FCO 機場（2/14）','Leonardo Express','32 分','€14','Termini 直達 FCO']
+];
+document.getElementById('ttab').innerHTML=T.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
+
+const B1=['羅馬競技場＋羅馬廣場（2/8 08:30）：官網 ticketing.colosseo.it，實名制','梵蒂岡博物館（2/9 08:00）：官網 tickets.museivaticani.va','博爾蓋塞美術館（2/11 09:00）：只能預約','烏菲茲（2/3 08:15）','Galleria Doria Pamphilj（2/13）：時段要預約','帕多瓦 Palazzo Bo 導覽（1/31，週末路線上網預約）','KKday 托斯卡尼一日遊（2/5）','火車：威尼斯 → 佛羅倫斯（2/2）、佛羅倫斯 → 羅馬（2/7）'];
+const B2=['Trattoria Zà Zà（2/2）','Acqua Al 2（2/3）','Trattoria Dall\'Oste（2/6 除夕）','Roscioli Salumeria（2/10）','Felice a Testaccio（2/12）','Osteria da Fortunata（2/10 午餐，常排隊）','Antica Macelleria Cecchini：若自己去，電話 +39 055 852020'];
+document.getElementById('b1').innerHTML=B1.map(x=>`<li>${esc(x)}</li>`).join('');
+document.getElementById('b2').innerHTML=B2.map(x=>`<li>${esc(x)}</li>`).join('');
+const C=[['烏菲茲、碧提宮','週一','2/3（三）、2/6（六）'],['聖馬可修道院（佛羅倫斯）','週一、每月第 5 個週日；只開上午到 13:50','2/4（四）上午'],['Da Nerbone','週日','2/4（四）中午'],['梵蒂岡博物館','週日、2/11','2/9（二）'],['博爾蓋塞美術館','週一','2/11（四）'],['聖天使城堡','週一（售票網站列週二–週日）','2/9（二）'],['Galleria Spada','週二','2/12（五）'],['Dar Filettaro','週日；傍晚才開','2/10（三）17:30'],['Serra Moresca（Villa Torlonia）','週一；每月第一個週日不開放','2/14（日，第二個週日）'],['里亞托魚市','週日、週一','1/30（六）早上']];
+document.getElementById('ctab').innerHTML=C.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
+
+document.getElementById('leftlist').innerHTML=left.map(x=>`<li><a href="${gq(P[x.k])}" target="_blank" rel="noopener"><b>${esc(P[x.k].n)}</b></a>：${esc(x.why||'—')}</li>`).join('');
+
+const SRC=[
+ ['威尼斯嘉年華 2027 日期（官方 1/23–2/9）','https://www.carnevale.venezia.it/'],
+ ['ACTV 水上巴士票價','https://europeforvisitors.com/venice/articles/venice-vaporetto-fares.htm'],
+ ['機場巴士 ATVO／ACTV','https://europeforvisitors.com/venice/articles/venice_airport_buses_atvo.htm'],
+ ['Traghetto 票價與渡口','https://www.europeforvisitors.com/venice/articles/traghetto.htm'],
+ ['Fondaco dei Tedeschi 天台現況','https://venicexplorer.com/the-city/blog/the-rooftop-terrace-at-fondaco-dei-tedeschi-the-best-view-of-venice/'],
+ ['La Fenice 參觀','https://www.teatrolafenice.it/en/la-fenice-foundation/visit-opera-house/'],
+ ['威尼斯入城費 2027（3/26 起才收）','https://deeparrival.com/news/venice-day-tripper-access-fee-72-days-2027/'],
+ ['帕多瓦 Palazzo Bo 導覽','https://www.unipd.it/en/guidedtours'],
+ ['維羅納競技場','https://www.visitverona.it/en/poi/arena-amphitheatre'],
+ ['威尼斯–維羅納／帕多瓦車程','https://www.thetrainline.com/train-times/venezia-santa-lucia-to-padova'],
+ ['聖馬可修道院開放時間','https://cultura.gov.it/luogo/museo-di-san-marco'],
+ ['Palazzo Gucci 2026 重新開幕','https://theimpression.com/gucci-reopens-palazzo-gucci-in-florence-with-demna-led-gucci-storia-project/'],
+ ['Officina Profumo Via della Scala 營業時間','https://us.smnovella.com/pages/store/via-della-scala-16'],
+ ['Da Nerbone 營業時間','https://doeatbetterexperience.com/it/blog/guida-mercato-centrale-firenze/'],
+ ['Acqua al 2','https://gayot.com/restaurants/ristorante-aqua-al-2-florence-50122-tuscany-italy_84it150405.html'],
+ ['Antica Macelleria Cecchini（Michelin）','https://guide.michelin.com/en/toscana/panzano/restaurant/antica-macelleria-cecchini-solociccia'],
+ ['Galleria Spada 休館日','https://galleriaspada.cultura.gov.it/en/tickets-and-info-2/'],
+ ['聖天使城堡','https://www.coopculture.it/en/poi/castel-santangelo/'],
+ ['Sant\'Ivo 重新開放','https://turismoroma.it/fr/node/180068'],
+ ['Villa Torlonia（Serra Moresca）','https://www.turismoroma.it/it/luoghi/musei-di-villa-torlonia-complesso-della-serra-moresca'],
+ ['Dar Filettaro','https://restaurantguru.com/Dar-Filettaro-Rome'],
+ ['ATAC BIT 票價','https://atac.roma.it/en/tickets-and-passes/bit'],
+ ['Leonardo Express','https://www.adr.it/en/web/aeroporti-di-roma-en/train']
+];
+document.getElementById('srclist').innerHTML=SRC.map(([t,u])=>`<li>${esc(t)}：<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
