@@ -96,6 +96,7 @@ h3{font-size:15px;font-weight:900;margin:14px 0 6px}
 .tl li .note{font-size:13px;color:var(--sub)}
 .tl li .th{float:right;width:58px;height:44px;object-fit:cover;border-radius:14px;margin-left:8px;background:var(--line);border:2px solid #fff;box-shadow:0 2px 0 #e6dcbf}
 .warn{background:#fff4c9;color:#7a5a17;border-radius:14px;padding:7px 11px;font-size:13px;margin-top:8px;font-weight:500}
+.picks{margin:8px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.picks b{width:100%}.picks .tag{text-decoration:none;padding:4px 10px}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:18px;padding:6px 13px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:0 3px 0 #e6dcbf}
 .btn.p{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 0 var(--brand-d)}
@@ -232,7 +233,7 @@ details.fold[open]>summary{margin-bottom:6px}
   <h2>景點資料庫</h2>
   <input id="q" type="search" placeholder="🔎 搜尋：名稱、城市、要不要預約…">
   <div class="chips" id="spotChips"></div>
-  <div class="small">🩷「我們想去」＝你們 Google 地圖／試算表裡標的；其他是我補的經典點。</div>
+  <div class="small">🩷「我們想去」＝你們 Google 地圖／試算表／Reels 清單裡標的；其他是我補的經典點。</div>
   <div id="spotList"></div>
 </section>
 
@@ -269,7 +270,7 @@ details.fold[open]>summary{margin-bottom:6px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>window.EX={};window.GAL={};</script>
-<script src="extra-ve.js"></script><script src="extra-fi.js"></script><script src="extra-ro.js"></script><script src="gallery.js"></script>
+<script src="extra-list.js"></script><script src="extra-ve.js"></script><script src="extra-fi.js"></script><script src="extra-ro.js"></script><script src="gallery.js"></script>
 <script>
 const C={ve:'#4aa8d8',fi:'#f0905d',ro:'#e46b8f',tr:'#8bc96b'};
 const CITY={ve:'威尼斯',fi:'佛羅倫斯',ro:'羅馬',tr:'近郊'};
@@ -282,7 +283,7 @@ const S={
  // 威尼斯
  uvis:{n:'U-Visionary Venezia（飯店）',it:'Rio Terà Lista di Spagna 121',c:'ve',ll:[45.44183,12.32271],hotel:1,b:'free',d:'威尼斯住的飯店，走路 3 分鐘到 Santa Lucia 火車站，拖行李最省力。'},
  vce:{n:'馬可波羅機場 VCE',it:'Aeroporto Marco Polo',c:'ve',ll:[45.5053,12.3519],b:'free',d:'到市區：ATVO／ACTV 巴士到 Piazzale Roma 約 25 分，再走 5 分鐘到飯店（最簡單）；或 Alilaguna 水上巴士橘線約 1 小時。'},
- guglie:{n:'Cannaregio 運河／Guglie 橋',it:'Ponte delle Guglie',c:'ve',ll:[45.44357,12.32695],b:'free',d:'飯店旁邊的在地區域，晚餐、酒吧 bacaro（威尼斯小酒館 cicchetti）很多。嘉年華開幕水上遊行通常就在這條運河。'},
+ guglie:{n:'Cannaregio 運河／Guglie 橋',it:'Ponte delle Guglie',c:'ve',ll:[45.44357,12.32695],b:'free',d:'飯店旁邊的在地區域，晚餐、酒吧 bacaro（威尼斯小酒館 cicchetti）很多。'},
  rialto:{n:'里亞托橋',it:'Ponte di Rialto',c:'ve',ll:[45.43803,12.33589],b:'free',d:'大運河最有名的石橋。清晨或晚上人少好拍。'},
  mercato:{n:'里亞托市場',it:'Mercato di Rialto',c:'ve',ll:[45.43955,12.33404],b:'free',d:'魚市週二–週六早上；蔬果市場週一–週六。網友推 7:30 去最新鮮。週日公休。',close:'週日（魚市週日、一休）'},
  sanmarco:{n:'聖馬可大教堂',it:'Basilica di San Marco',c:'ve',ll:[45.43452,12.33972],b:'rec',mine:0,d:'金色馬賽克拜占庭教堂。淡季也常排隊，官網買預約時段票可直接進；需遮肩膝、不能背大包包。',price:'基本門票約 €3–6＋預約費；黃金祭壇、博物館另計',hours:'週日／宗教節日上午只開放彌撒，觀光從下午開始',url:'https://www.basilicasanmarco.it/'},
@@ -297,16 +298,16 @@ const S={
  burano:{n:'彩色島布拉諾',it:'Burano',c:'ve',ll:[45.48530,12.41670],b:'free',d:'彩色房子＋蕾絲。從 Fondamente Nove 搭 12 號水上巴士約 45 分鐘；回程可停玻璃島。建議買 ACTV 24/48/72 小時票。',url:'https://actv.avmspa.it/'},
  murano:{n:'玻璃島穆拉諾',it:'Murano',c:'ve',ll:[45.45800,12.35300],b:'free',d:'玻璃工坊、示範吹玻璃（很多工坊示範免費或小額）。'},
  gondola:{n:'貢多拉',it:'Gondola',c:'ve',ll:[45.43730,12.33420],b:'free',d:'官方統一價：白天約 €90／30 分、19:00 後約 €110（一船，不是一人）。上船前先確認價錢與時間。冬天記得帶毯子／暖暖包。'},
- carnival:{n:'威尼斯嘉年華',it:'Carnevale di Venezia 2027',c:'ve',ll:[45.43420,12.33830],b:'free',d:'2027 年預計 1/30 – 2/9。你們 1/30–2/1 剛好碰上開幕週末：聖馬可廣場與街上的面具裝扮免費看；面具舞會才要買票。面具可在巷子小店買（挑手工的）。',url:'https://www.carnevale.venezia.it/'},
+ carnival:{n:'威尼斯嘉年華',it:'Carnevale di Venezia 2027',c:'ve',ll:[45.43420,12.33830],b:'free',d:'2027 年是 1/23 – 2/9，你們 1/30–2/1 碰上中間的週末（開幕和水上遊行在前一週）：聖馬可廣場與街上的面具裝扮免費看；面具舞會才要買票。面具可在巷子小店買（挑手工的）。',url:'https://www.carnevale.venezia.it/'},
  // 佛羅倫斯
  spadai:{n:'Hotel Spadai（飯店）',it:"Via de' Martelli 10",c:'fi',ll:[43.77436,11.25572],hotel:1,b:'free',d:'佛羅倫斯住的飯店，就在大教堂旁邊。新聖母車站走路約 10 分鐘。'},
  smn:{n:'新聖母車站',it:'Firenze Santa Maria Novella',c:'fi',ll:[43.77640,11.24800],b:'free',d:'佛羅倫斯主要火車站。'},
  duomo:{n:'聖母百花大教堂＋圓頂',it:'Duomo / Cupola del Brunelleschi',c:'fi',ll:[43.77310,11.25600],b:'must',d:'教堂主殿免費（要排隊）。爬圓頂 463 階<b>必須預約時段</b>，買 Brunelleschi Pass（含圓頂、鐘樓、洗禮堂、博物館）。',price:'Brunelleschi Pass 約 €30',url:'https://duomo.firenze.it/en/'},
  giotto:{n:'喬托鐘樓',it:'Campanile di Giotto',c:'fi',ll:[43.77290,11.25530],b:'rec',d:'414 階，可以拍到圓頂本身（爬圓頂就拍不到圓頂）。含在 Pass 內。'},
- uffizi:{n:'烏菲茲美術館',it:'Galleria degli Uffizi',c:'fi',ll:[43.76780,11.25530],b:'rec',d:'波提切利《維納斯的誕生》《春》。淡季網友說可直接進，但預約早上 8:15 第一場最舒服。<b>週一休館</b>。2/7 是每月第一個週日免費 → 會爆滿，避開。',price:'冬季約 €12（11–2 月票價較低）＋預約費',hours:'週二–週日 8:15–18:30',close:'週一',url:'https://www.uffizi.it/en'},
+ uffizi:{n:'烏菲茲美術館',it:'Galleria degli Uffizi',c:'fi',ll:[43.76780,11.25530],b:'rec',d:'波提切利《維納斯的誕生》《春》。淡季網友說可直接進，但預約早上 8:15 第一場最舒服。<b>週一休館</b>。2/7 是每月第一個週日免費 → 會爆滿，避開。',price:'2027 起現場 €26、線上預購 €30',hours:'週二–週日 8:15–18:30',close:'週一',url:'https://www.uffizi.it/en'},
  signoria:{n:'領主廣場＋舊宮',it:'Piazza della Signoria / Palazzo Vecchio',c:'fi',ll:[43.76960,11.25580],b:'free',d:'露天雕塑博物館（傭兵涼廊免費）。舊宮塔樓要另買票。'},
  pvecchio:{n:'老橋',it:'Ponte Vecchio',c:'fi',ll:[43.76800,11.25310],b:'free',d:'橋上都是金飾店。晚上燈亮很美。'},
- accad:{n:'學院美術館（大衛像）',it:"Galleria dell'Accademia",c:'fi',ll:[43.77680,11.25860],b:'rec',d:'米開朗基羅《大衛》真品。<b>週一休館</b>。建議預約，淡季排隊短很多。',price:'約 €16＋預約費',close:'週一',url:'https://www.galleriaaccademiafirenze.it/'},
+ accad:{n:'學院美術館（大衛像）',it:"Galleria dell'Accademia",c:'fi',ll:[43.77680,11.25860],b:'rec',d:'米開朗基羅《大衛》真品。<b>週一休館</b>。建議預約，淡季排隊短很多。',price:'約 €23（12/15–5/2 期間）＋預約費 €4',close:'週一',url:'https://www.galleriaaccademiafirenze.it/'},
  mcentrale:{n:'中央市場',it:'Mercato Centrale',c:'fi',ll:[43.77650,11.25350],b:'free',d:'一樓傳統市場（早上）、二樓美食街（開到晚上，週日也開）。牛肚包 lampredotto、牛排三明治。外面是皮件市集。'},
  zaza:{n:'Trattoria Zà Zà',it:'Piazza del Mercato Centrale 26',c:'fi',ll:[43.77635,11.25445],b:'rec',mine:1,d:'你們地圖上標的餐廳。佛羅倫斯丁骨大牛排（bistecca alla fiorentina）名店，觀光客多，<b>晚餐建議先訂位</b>。'},
  michel:{n:'米開朗基羅廣場',it:'Piazzale Michelangelo',c:'fi',ll:[43.76290,11.26500],b:'free',d:'看佛羅倫斯全景＋夕陽的地方。二月日落約 17:25，16:45 前到。'},
@@ -328,23 +329,23 @@ const S={
  // 羅馬
  suite69:{n:'69 Suite Boutique（飯店）',it:'Via Nazionale 69',c:'ro',ll:[41.89928,12.49122],hotel:1,b:'free',d:'羅馬住的飯店，Monti 區，走路約 10 分鐘到 Termini 車站、15 分鐘到許願池。'},
  termini:{n:'特米尼車站',it:'Roma Termini',c:'ro',ll:[41.90100,12.50160],b:'free',d:'羅馬主車站，往機場的 Leonardo Express 也在這。'},
- colosseo:{n:'羅馬競技場',it:'Colosseo',c:'ro',ll:[41.89021,12.49223],b:'must',mine:1,d:'<b>必須預約實名時段票</b>（含古羅馬廣場＋帕拉丁丘，24 小時內有效）。票一開賣就搶，官網開放就買。網友：從人少的帕拉丁丘入口進去避開排隊。地下層／競技場地面要買 Full Experience。',price:'標準約 €18；Full Experience 約 €24',hours:'冬季約 8:30–16:30（最後入場更早）',url:'https://ticketing.colosseo.it/en/'},
+ colosseo:{n:'羅馬競技場',it:'Colosseo',c:'ro',ll:[41.89021,12.49223],b:'must',mine:1,d:'<b>必須預約實名時段票</b>（含古羅馬廣場＋帕拉丁丘，24 小時內有效）。票一開賣就搶，官網開放就買。網友：從人少的帕拉丁丘入口進去避開排隊。地下層／競技場地面要買 Full Experience。',price:'標準約 €18；Full Experience 約 €24',hours:'到 2/28 為 8:30–16:30（最後入場 15:30）',url:'https://ticketing.colosseo.it/en/'},
  foro:{n:'古羅馬廣場＋帕拉丁丘',it:'Foro Romano / Palatino',c:'ro',ll:[41.89250,12.48530],b:'must',d:'和競技場同一張票。帕拉丁丘上俯瞰廣場是最佳角度。'},
  fori:{n:'帝國廣場大道',it:'Via dei Fori Imperiali',c:'ro',ll:[41.89276,12.48800],b:'free',mine:1,d:'競技場 → 威尼斯廣場的大道，兩邊都是遺跡，免費邊走邊看。'},
- venezia:{n:'威尼斯廣場＋維克多・艾曼紐二世紀念堂',it:'Piazza Venezia / Vittoriano',c:'ro',ll:[41.89599,12.48246],b:'free',mine:1,d:'白色大理石「結婚蛋糕」。主體免費；頂樓玻璃電梯 Terrazza delle Quadrighe 要買票，360 度看羅馬。'},
+ venezia:{n:'威尼斯廣場＋維克多・艾曼紐二世紀念堂',it:'Piazza Venezia / Vittoriano',c:'ro',ll:[41.89599,12.48246],b:'free',mine:1,d:'白色大理石「結婚蛋糕」。主體免費；頂樓玻璃電梯 Terrazza delle Quadrighe 要買票，360 度看羅馬，看夕陽很適合。',price:'頂樓 €18',hours:'9:30–19:30（頂樓最後入場約 18:45）'},
  marcello:{n:'馬切羅劇場',it:'Teatro di Marcello',c:'ro',ll:[41.89193,12.47991],b:'free',mine:1,d:'比競技場更早的古劇場，外觀免費看，旁邊是猶太區（炸朝鮮薊 carciofi alla giudia）。'},
- bocca:{n:'真理之口',it:'Bocca della Verità（Santa Maria in Cosmedin）',c:'ro',ll:[41.88824,12.48144],b:'free',mine:1,d:'《羅馬假期》把手伸進去那個。現場排隊，不能預約；<b>新聞說已開始收 €2</b>。下午約 17:00–18:00 關，別太晚到。',price:'約 €2（2026 新制，現場再確認）'},
- trevi:{n:'許願池',it:'Fontana di Trevi',c:'ro',ll:[41.90093,12.48331],b:'free',mine:1,d:'2026/2/2 起：靠近水池那一圈要買 <b>€2 票</b>（9:00–22:00，不是預約制，現場刷卡或線上買）；<b>站在廣場外圍看跟拍照都免費</b>——跟你們想的一樣，外圍拍就好。想沒人：早上 7–8 點或 22:00 後（那時也不用票）。',price:'池邊區 €2；外圍免費',url:'https://www.turismoroma.it/en/news/trevi-fountain-new-entry-fee-one-romes-symbols'},
- pantheon:{n:'萬神殿',it:'Pantheon',c:'ro',ll:[41.89861,12.47687],b:'rec',mine:1,d:'2000 年前的混凝土圓頂，中間的圓洞直接看天空（下雨會落進來）。2023 起收費；現場買要排隊，週末建議線上先買。',price:'約 €5'},
+ bocca:{n:'真理之口',it:'Bocca della Verità（Santa Maria in Cosmedin）',c:'ro',ll:[41.88824,12.48144],b:'free',mine:1,d:'《羅馬假期》把手伸進去那個。現場排隊，不能預約；有新聞說開始收 €2，也有 2026/12 的介紹寫免費，帶零錢就好。下午約 17:00–18:00 關，別太晚到。',price:'免費或 €2（說法不一）'},
+ trevi:{n:'許願池',it:'Fontana di Trevi',c:'ro',ll:[41.90093,12.48331],b:'free',mine:1,d:'2026/2/2 起：靠近水池那一圈要買 <b>€2 票</b>（9:00–22:00，週一、五從 11:30 起，不是預約制，現場刷卡或線上買）；<b>站在廣場外圍看跟拍照都免費</b>——跟你們想的一樣，外圍拍就好。想沒人：早上 7–8 點或 22:00 後（那時也不用票）。',price:'池邊區 €2；外圍免費',url:'https://www.turismoroma.it/en/news/trevi-fountain-new-entry-fee-one-romes-symbols'},
+ pantheon:{n:'萬神殿',it:'Pantheon',c:'ro',ll:[41.89861,12.47687],b:'rec',mine:1,d:'2000 年前的混凝土圓頂，中間的圓洞直接看天空（下雨會落進來）。2023 起收費；現場買要排隊，週末建議線上先買。',price:'€7（2026/7 起）'},
  ignazio:{n:'聖依納爵堂',it:"Chiesa di Sant'Ignazio di Loyola",c:'ro',ll:[41.89916,12.47971],b:'free',mine:1,d:'天花板是「假的圓頂」——平面畫出 3D 效果。地上有一面大鏡子，低頭從鏡子看最震撼。免費（鏡子旁投幣點燈）。離萬神殿 3 分鐘。'},
  navona:{n:'納沃納廣場',it:'Piazza Navona',c:'ro',ll:[41.89920,12.47310],b:'free',d:'貝尼尼四河噴泉，傍晚街頭藝人多。'},
  campo:{n:'鮮花廣場',it:"Campo de' Fiori",c:'ro',ll:[41.89560,12.47220],b:'free',d:'早上市集（週一–週六），晚上變酒吧區。'},
  spagna:{n:'西班牙廣場＋階梯',it:'Piazza di Spagna / Scalinata',c:'ro',ll:[41.90599,12.48278],b:'free',mine:1,d:'階梯上禁止坐下（會被罰款）。旁邊是精品街 Via Condotti。'},
  trinita:{n:'山上天主聖三教堂',it:'Trinità dei Monti',c:'ro',ll:[41.90624,12.48339],b:'free',mine:1,d:'西班牙階梯頂端的雙塔教堂，從上面往下看 Via Condotti 一直線。'},
  plaza:{n:'Grand Hotel Plaza',it:'Via del Corso 126',c:'ro',ll:[41.90518,12.47879],b:'rec',mine:1,d:'你們地圖上有標。1860 年的老飯店，大廳＋酒吧很華麗，可以喝杯東西看看（建議先查酒吧營業時間）。'},
- vatican:{n:'梵蒂岡博物館＋西斯汀禮拜堂',it:'Musei Vaticani',c:'ro',ll:[41.90649,12.45364],b:'must',mine:1,d:'<b>一定要官網預約</b>（門外兜售的「免排隊團」多是坑）。選開門第一場或下午 1 點後。<b>週日休館</b>（每月最後一個週日除外）、<b>2/11 固定休館</b>（拉特朗條約紀念日）。西斯汀禮拜堂禁止拍照。',price:'約 €20＋€5 線上預約費',hours:'週一–週六 8:00–18:00（最後入場 16:00）',close:'週日、2/11',url:'https://tickets.museivaticani.va/'},
+ vatican:{n:'梵蒂岡博物館＋西斯汀禮拜堂',it:'Musei Vaticani',c:'ro',ll:[41.90649,12.45364],b:'must',mine:1,d:'<b>一定要官網預約</b>（門外兜售的「免排隊團」多是坑）。選開門第一場或下午 1 點後。<b>週日休館</b>（每月最後一個週日除外）、<b>2/11 固定休館</b>（拉特朗條約紀念日）。西斯汀禮拜堂禁止拍照。',price:'2027 起現場 €22、線上免排隊 €27',hours:'週一–週六 8:00–20:00（最後入場 18:00）',close:'週日、2/11',url:'https://tickets.museivaticani.va/'},
  speter:{n:'聖彼得大教堂＋圓頂',it:"Basilica di San Pietro",c:'ro',ll:[41.90220,12.45390],b:'free',d:'教堂免費（安檢排隊）。爬圓頂另付費。<b>週三上午教宗接見日，教堂上午不開</b>。從博物館西斯汀出口有時可直通教堂（看當天開放）。',price:'教堂免費；圓頂約 €10–17',url:'https://www.basilicasanpietro.va/'},
- angelo:{n:'聖天使堡',it:"Castel Sant'Angelo",c:'ro',ll:[41.90310,12.46630],b:'rec',d:'頂樓看聖彼得大教堂夕陽；天使橋上的貝尼尼天使雕像免費看。'},
+ angelo:{n:'聖天使堡',it:"Castel Sant'Angelo",c:'ro',ll:[41.90310,12.46630],b:'rec',d:'頂樓看聖彼得大教堂夕陽；天使橋上的貝尼尼天使雕像免費看。',price:'€18',hours:'週二–週日 9:00–19:30（最後入場 18:30）',close:'週一'},
  borghese:{n:'博爾蓋塞美術館',it:'Galleria Borghese',c:'ro',ll:[41.91420,12.49220],b:'must',d:'貝尼尼雕塑最精華（《阿波羅與達芙妮》）。<b>只能預約入場</b>，每場 2 小時、人數限制。<b>週一休館</b>。',price:'約 €15–22（含預約費）',close:'週一',url:'https://galleriaborghese.beniculturali.it/en/'},
  pincio:{n:'平喬山露台＋人民廣場',it:'Terrazza del Pincio / Piazza del Popolo',c:'ro',ll:[41.91130,12.47900],b:'free',d:'羅馬看夕陽的經典露台，從博爾蓋塞公園散步過去。'},
  traste:{n:'特拉斯提弗列區',it:'Trastevere',c:'ro',ll:[41.88940,12.47000],b:'free',d:'石板巷＋常春藤，晚餐首選區。Santa Maria in Trastevere 的金色馬賽克免費看。'},
@@ -355,74 +356,115 @@ const S={
  tivoli:{n:'蒂沃利（一日遊選項）',it:"Tivoli – Villa d'Este",c:'tr',ll:[41.96290,12.79610],b:'rec',d:'文藝復興噴泉花園（世界遺產）。Termini／Tiburtina 搭火車約 1 小時。冬天噴泉照開但花園較蕭瑟。'}
 };
 
+// 匯入你們的 Reels／Threads 清單
+Object.assign(S,LISTSPOTS);
+Object.keys(REEL).forEach(id=>{if(S[id])S[id].mine=1});
+
 /* ---------- 每日行程 ---------- */
 // s: [spotId, time, note]  t:1 = 交通
 const D=[
- {d:'1/29',w:'五',c:'ve',t:'抵達威尼斯・暖身散步',s:[
+ {d:'1/29',w:'五',c:'ve',t:'抵達威尼斯・飯店周邊',s:[
    ['vce','13:15','落地（EK135，以機票為準）'],
    ['uvis','~15:00','入住，可提早寄放行李；有歡迎飲料券'],
-   ['guglie','傍晚','運河邊散步、找 bacaro 吃 cicchetti 當晚餐'],
-   ['rialto','晚上','夜景、人少']],
-  warn:'長途飛行第一天，排輕鬆。'},
- {d:'1/30',w:'六',c:'ve',t:'里亞托 → 聖馬可・嘉年華開幕',s:[
-   ['mercato','08:00','早市'],['rialto','09:00',''],['bovolo','10:00',''],
+   ['guglie','17:00','運河邊散步'],
+   ['vagone','18:30','晚餐，就在飯店旁邊']],
+  warn:'長途飛行第一天，只在飯店旁邊走走。'},
+ {d:'1/30',w:'六',c:'ve',t:'里亞托 → 聖馬可・嘉年華',s:[
+   ['ssofia','08:00','€2 貢多拉渡到對岸市場（沒開就走里亞托橋）'],['mercato','08:15','魚市早市'],['rialto','09:00',''],
+   ['acqua','09:30','沉船書店，早去少排隊'],
    ['sanmarco','11:00','預約時段'],['campanile','12:00','天晴才上'],
    ['ducale','14:00','總督宮＋嘆息橋'],['sospiri','16:00','外觀拍照'],
-   ['carnival','傍晚','開幕活動（以官方節目表為準）']],
-  warn:'嘉年華開幕週末人多：聖馬可一帶早點去。'},
+   ['carnival','傍晚','看街頭面具（以官方節目表為準）']],
+  warn:'嘉年華週末人多：聖馬可一帶早點去。'},
  {d:'1/31',w:'日',c:'ve',t:'外島：彩色島＋玻璃島',s:[
    ['burano','09:30','Fondamente Nove 搭 12 號船'],['murano','14:00','回程順路'],
-   ['acqua','16:30','沉船書店'],['carnival','晚上','街頭面具']],
-  warn:'市場週日休。水上巴士建議買 ACTV 天數票。'},
- {d:'2/1',w:'一',c:'ve',t:'Dorsoduro・大運河南岸',s:[
-   ['accbr','09:30',''],['salute','10:15',''],['dogana','11:00',''],
-   ['gondola','15:00','貢多拉（白天比較便宜）'],['sanmarco','17:30','傍晚的聖馬可廣場人少（網友推）']],
+   ['miseri','18:00','下船走回飯店途中，運河邊晚餐']],
+  warn:'今天只跑外島，本島的點都不排。水上巴士建議買 ACTV 天數票。'},
+ {d:'2/1',w:'一',c:'ve',t:'面具工坊 → 南岸 → 鳳凰歌劇院',s:[
+   ['benor','09:30','過飯店前的橋就到；先查當天有沒有開'],['salute','11:00',''],['dogana','11:40',''],
+   ['vallaresso','12:15','€2 貢多拉渡回聖馬可這側，附近吃午餐'],
+   ['fenice','14:00','內部參觀（先查官網月曆）'],['bovolo','15:15',''],['accbr','16:45','夕陽約 17:15，看完搭 1 號船回飯店']],
+  opt:['gondola'],
   warn:'明天要退房，晚上把行李整理好。'},
- {d:'2/2',w:'二',c:'fi',t:'火車 → 佛羅倫斯',s:[
+ {d:'2/2',w:'二',c:'fi',t:'火車 → 佛羅倫斯・大教堂周邊',s:[
    ['uvis','11:00','退房（可寄放行李）',1],['smn','13:05→15:20','火車（2h15）',1],
-   ['spadai','15:45','入住'],['duomo','17:00','先看大教堂外觀'],['signoria','18:00',''],['pvecchio','19:00','夜景']],
-  warn:'Santa Lucia 車站離威尼斯飯店 3 分鐘。'},
- {d:'2/3',w:'三',c:'fi',t:'烏菲茲 → 過河看夕陽',s:[
-   ['uffizi','08:15','預約第一場'],['signoria','12:00',''],['pvecchio','13:00','過河到 Oltrarno 吃午餐'],
-   ['scroce','14:30',''],['michel','16:30','夕陽約 17:25'],['miniato','17:15','再往上爬到露台']]},
- {d:'2/4',w:'四',c:'fi',t:'大教堂建築群・大衛像',s:[
-   ['duomo','08:30','爬圓頂（預約時段）'],['giotto','10:30','爬鐘樓'],['mcentrale','12:30','午餐'],
-   ['accad','14:00','大衛像'],['smnch','16:30','古老藥局買伴手禮'],['zaza','19:30','大牛排（先訂位）']]},
+   ['spadai','15:45','入住'],['duomo','16:30','先看大教堂外觀'],['zecchi','17:00','畫材店'],['taddei','17:20','手工皮件'],
+   ['repub','18:00','旋轉木馬'],['gpizza','19:00','披薩晚餐']],
+  warn:'入住後的點都在飯店走路 10 分鐘內。'},
+ {d:'2/3',w:'三',c:'fi',t:'烏菲茲 → 聖十字 → 山上夕陽',s:[
+   ['uffizi','08:15','預約第一場'],['pvecchio','11:30','出美術館就到'],['signoria','12:00','海神噴泉後面有免費飲水機'],['gucci','12:20','午餐也在廣場附近解決'],
+   ['signum','14:00','文具明信片'],['scroce','14:20',''],['vivoli','15:30','Affogato'],
+   ['michel','16:30','搭公車或走上去，夕陽約 17:25'],['miniato','17:15','再往上爬到露台'],['acqua2','19:30','藍莓牛排（先訂位）']]},
+ {d:'2/4',w:'四',c:'fi',t:'大教堂 → 聖馬可 → 大衛像',s:[
+   ['duomo','08:30','爬圓頂（預約時段）'],['giotto','10:00','爬鐘樓'],['smarco','11:15','只開到 13:50，要排在午餐前'],
+   ['nerbone','12:45','牛肚包，在中央市場一樓'],['accad','14:15','大衛像'],['nino','16:15','伴手禮試吃'],['zaza','19:30','晚餐（先訂位）']],
+  opt:['mcentrale'],
+  warn:'你們找到的心得對 Zà Zà 評價兩極：有人嫌丁骨牛排筋多，布丁則有好評。牛排想吃好一點就留給 2/6 的 Dall\'Oste。'},
  {d:'2/5',w:'五',c:'tr',t:'托斯卡尼一日遊（KKday 團）',s:[
-   ['smn','~08:00','集合（地點以訂單憑證為準）',1],['siena','上午','常見行程：西恩納'],
+   ['smn','~08:00','集合（地點以訂單憑證為準）',1],['siena','上午','常見行程：西恩納。有空找手工首飾店 Alvian（Google 地圖上沒有，要現場問）'],
    ['sangim','中午','聖吉米尼亞諾'],['chianti','下午','奇揚第酒莊品酒'],['spadai','~19:00','回佛羅倫斯',1]],
   warn:'站點以你訂的團為準。冬天日照短、部分酒莊休息，訂前確認 2/5 有出團、含哪些點、取消規則。'},
- {d:'2/6',w:'六',c:'fi',t:'碧提宮・Oltrarno・除夕',s:[
-   ['pitti','09:00','碧提宮＋波波里花園'],['pvecchio','13:00',''],['mcentrale','15:00','皮件市集'],['michel','17:00','沒看夠可再去一次']],
+ {d:'2/6',w:'六',c:'fi',t:'碧提宮 → 過橋 → 新聖母・除夕',s:[
+   ['pitti','09:00','碧提宮＋波波里花園（冬天 16:30 關）'],['spirito','12:30','午餐'],['strinita','14:00','過橋回北岸'],
+   ['strozzi','14:20',''],['odeon','14:40','一樓書店；想看電影晚上 21:00 再來'],['smnch','15:45','教堂＋古老藥局買伴手禮'],['oste','18:30','除夕大牛排（先訂位）']],
   warn:'今天是農曆除夕 🧧'},
  {d:'2/7',w:'日',c:'ro',t:'火車 → 羅馬・許願池夜景',s:[
-   ['smnch','09:30','早上逛逛（烏菲茲今天免費日＝爆滿，避開）'],
+   ['innocenti','10:00','飯店走 10 分鐘（烏菲茲今天免費日＝爆滿，避開）'],
    ['spadai','12:00','退房',1],['smn','13:43→15:25','火車（1h40）',1],
-   ['suite69','16:00','入住'],['trevi','20:00','晚上的許願池'],['spagna','21:00','']],
+   ['suite69','16:00','入住'],['trevi','20:00','晚上的許願池']],
+  eat:['panetteria','hfontana'],
   warn:'2/7 是每月第一個週日：國家博物館免費 → 人多。'},
- {d:'2/8',w:'一',c:'ro',t:'古羅馬一日',s:[
-   ['colosseo','08:30','預約時段'],['foro','10:30','同一張票'],['fori','13:00','走大道'],
-   ['venezia','14:00','頂樓觀景電梯'],['marcello','15:30',''],['bocca','16:15','17:00 左右關門']],
-  warn:'週一很多美術館休館，剛好排戶外古蹟。'},
- {d:'2/9',w:'二',c:'ro',t:'梵蒂岡',s:[
-   ['vatican','08:00','預約第一場'],['speter','12:30','聖彼得大教堂'],['angelo','16:00','頂樓看夕陽']],
+ {d:'2/8',w:'一',c:'ro',t:'古羅馬一日・頂樓夕陽',s:[
+   ['colosseo','08:30','預約時段；早 20 分鐘到，先去地鐵站上方的 Monte Oppio 露台拍照'],['foro','10:30','同一張票'],['fori','13:00','走大道'],['mars','13:10','路邊就看得到三根柱'],
+   ['saporizzo','13:40','午餐'],['capitolini','14:30','母狼像'],['venezia','16:45','搭電梯上頂樓看夕陽（約 17:31）'],['mizio','19:00','Monti 晚餐，往飯店方向']],
+  eat:['rioni'],
+  warn:'週一很多美術館休館，剛好排戶外古蹟；卡比托利歐博物館週一有開。'},
+ {d:'2/9',w:'二',c:'ro',t:'梵蒂岡 → 聖天使堡',s:[
+   ['vatican','08:00','預約第一場'],['oldbridge','11:45','出口旁吃冰'],['speter','12:15','大教堂；廣場地上可找許願石（刻 Sud Ovest Libeccio）'],
+   ['pastevere','14:00','午餐'],['angelo','16:00','先走天使橋，再上頂樓看夕陽']],
+  opt:['gioacchino'],
   warn:'為什麼排今天：週三教宗接見（教堂上午關）、2/11 博物館休館。今天也是嘉年華最後一天（Martedì Grasso）。'},
- {d:'2/10',w:'三',c:'ro',t:'歷史中心步行',s:[
-   ['trevi','07:30','清晨沒人的許願池（不用票）'],['pantheon','09:00',''],['ignazio','10:00','看鏡子'],
-   ['navona','11:30',''],['campo','12:30','午餐'],['plaza','16:00','老飯店喝一杯'],['trinita','17:00',''],['spagna','17:30','']],
-  warn:'聖灰星期三（大齋期第一天），教堂會有彌撒，參觀時安靜一點。'},
- {d:'2/11',w:'四',c:'ro',t:'博爾蓋塞＋公園夕陽',s:[
-   ['borghese','09:00','預約時段（2 小時）'],['pincio','12:00','散步過去'],['smm','15:30','飯店旁'],['monti','18:00','Monti 晚餐']],
-  warn:'梵蒂岡博物館今天休館。'},
- {d:'2/12',w:'五',c:'tr',t:'彈性日：蒂沃利 或 羅馬補漏',s:[
-   ['tivoli','09:00','火車約 1 小時']],
-  warn:'累了就留在羅馬睡飽、補前幾天沒看夠的。'},
- {d:'2/13',w:'六',c:'ro',t:'特拉斯提弗列・最後採買',s:[
-   ['campo','10:00','早市'],['traste','12:00','午餐＋散步'],['gianicolo','15:30','全景'],['traste','19:00','最後一晚大餐']]},
- {d:'2/14',w:'日',c:'ro',t:'回家',s:[
-   ['suite69','11:00','退房，行李寄放飯店',1],['smm','11:30','附近散步／最後的 gelato'],
+ {d:'2/10',w:'三',c:'ro',t:'鮮花廣場 → 納沃納',s:[
+   ['argentina','08:45','看貓'],['valle','09:00',''],['forno','09:20','麵包早餐'],['campo','09:45','早市'],['spada','10:15','錯視迴廊'],
+   ['santivo','11:30','只開平日早上；書本噴泉在旁邊巷子'],['eustachio','12:15','修女咖啡'],
+   ['fortunata','12:45','午餐'],['navona','14:00','四河噴泉'],['pace','14:40',''],['twosizes','15:00','提拉米蘇']],
+  eat:['roscioli','filettaro','limone','piazzetta','montecarlo','mr100','pizzicaroli','ostevia','supplizio'],
+  warn:'聖灰星期三（大齋期第一天），教堂會有彌撒，參觀時安靜一點。下午留空休息，晚上再出來夜遊。'},
+ {d:'2/11',w:'四',c:'ro',t:'博爾蓋塞 → 人民廣場 → 西班牙階梯',s:[
+   ['coppede','08:00','童話街區拍照，再走去美術館（懶得早起就跳過）'],['borghese','09:00','預約時段（2 小時）'],['vborghese','11:15','公園散步划船（冬天不一定開）'],['pincio','12:15','露台＋人民廣場的羅馬女神噴泉'],
+   ['mozzico','12:45','白披薩三明治午餐'],['canova','14:00','雕像咖啡廳'],['pompi','15:15','提拉米蘇'],['spagna','16:00',''],['zuccari','16:30','鬼臉大門'],['trinita','17:00','階梯頂端看夕陽（約 17:35）']],
+  eat:['vinaio','guerra','musa','fellini'],opt:['moresca','vgiulia'],
+  warn:'一路下坡往南走，不用回頭。梵蒂岡博物館今天休館。'},
+ {d:'2/12',w:'五',c:'ro',t:'許願池 → 萬神殿 → 老店街',s:[
+   ['trevi','07:45','清晨人最少（不用票）'],['ignazio','09:00','看鏡子'],['adriano','09:40','5 分鐘打卡'],['pantheon','10:00',''],['tazza','10:45','咖啡'],
+   ['doria','11:15','路過 Sciarra 宮'],['archetto','13:00','午餐'],['vicus','14:15','地下遺址'],
+   ['giolitti','15:30','冰淇淋'],['stampe','16:00','版畫市集'],['schostal','16:30','睡衣老店'],['plaza','17:00','老飯店喝一杯']],
+  eat:['fornotrevi','moro','panetteria','hfontana','teichner'],opt:['booktique','sciarra'],
+  warn:'原本是彈性日／蒂沃利。蒂沃利不在你們清單上，所以換成這一區；想休息就只留早上。'},
+ {d:'2/13',w:'六',c:'ro',t:'猶太區 → 阿文提諾 → 越台伯河',s:[
+   ['marcello','09:15','從飯店搭公車到威尼斯廣場'],['portico','09:35',''],['isola','09:50','台伯島'],['bocca','10:20',''],
+   ['savello','11:00','橘園'],['keyhole','11:25','鑰匙孔看聖彼得'],['felice','12:30','午餐（先訂位）'],
+   ['traste','14:45','散步'],['gianicolo','16:45','全景夕陽（約 17:37）'],['enzo','19:00','最後一晚；排太久就換 Tonnarello']],
+  eat:['tonnarello'],opt:['trilussa'],
+  warn:'今天走最多，累了就用 8 號電車或計程車接 Testaccio → Trastevere。'},
+ {d:'2/14',w:'日',c:'ro',t:'飯店附近收尾・回家',s:[
+   ['suite69','10:30','退房，行李寄放飯店',1],['carlino','10:45','小教堂，週日開放先查'],['barberini','11:00','巴貝里尼宮'],['obarberini','12:45','松露燉飯'],
+   ['smm','14:30',''],['regoli','15:15','最後一個生乳包'],['suite69','16:15','拿行李',1],
    ['termini','17:15','Leonardo Express',1],['fco','17:50','T3 報到（EK096 20:50）',1]],
-  warn:'2/15（一）20:40 抵桃園。退稅單要在 FCO 辦。'}
+  eat:['pesceria','riposto','vecchiaroma'],
+  warn:'2/15（一）20:40 抵桃園。退稅單要在 FCO 辦，東西買多就早一班車。Regoli 在 Esquilino，白天去就好。'}
+];
+// 清單裡沒排進去的
+const SKIP=[
+ ['fondaco','德國商館天台','2025/5 關閉，只剩零星特別開放日，目前沒有可訂日期。有公布 1/30–2/1 的場次再加，就在里亞托橋旁。'],
+ ['arena','維羅納競技場','方向跟威尼斯 → 佛羅倫斯不順，露天歌劇也只在夏天。'],
+ ['padova','帕多瓦解剖學教室','唯一順路的機會是 2/2：早上先搭車到帕多瓦看完，再換車去佛羅倫斯（13:05 那班要改）。'],
+ ['cecchini','Cecchini 肉舖餐廳','在 Panzano，沒有車很難去，也不在 KKday 團的路線上。真的想吃就用它取代 2/5 的團。'],
+ ['bonelli','Osteria Bonelli','離飯店直線約 5 公里，附近沒有其他清單景點。'],
+ ['alessandrina','亞歷山大圖書館','在大學裡，跟其他點都不順路。'],
+ [null,'三一教堂古老圖書館','查不到確切入口和開放方式。'],
+ [null,'San Pietrino、Limoncello、Argentino Baires、Pizza Forum','店址無法確認，有店址再補。'],
+ [null,'佛羅倫斯 22:00 廣場音樂會、許願池光影秀','Reel 是夏天發的，二月有沒有還沒查到。']
 ];
 
 /* ---------- 夜遊 ---------- */
@@ -431,24 +473,25 @@ const N=[
  {day:1,c:'ve',t:'聖馬可夜色 → 走大路回飯店',km:'約 2.5 km・2–3 小時',s:[
    ['sanmarco','18:00','廣場和大教堂打燈，咖啡館（Florian）常有小樂團'],['rialto','19:00','橋上看大運河夜景'],
    ['strada','19:30','沿大街找晚餐'],['uvis','21:30','跟著黃色「Per Ferrovia」指標回飯店']]},
- {day:3,c:'ve',t:'大運河夜船（1 號線）',km:'船程約 35 分鐘',s:[
-   ['salute','17:15','藍調時刻拍大運河口'],['accbr','17:45','Accademia 站上 1 號船，坐船頭或船尾的戶外位'],
-   ['rialto','18:05','船經過里亞托橋下，兩岸宮殿都打燈'],['uvis','18:30','Ferrovia 站下船，走 3 分鐘到飯店'],['miseri','19:30','運河邊小酒館晚餐']]},
- {day:5,c:'fi',t:'夕陽 → 過河 → 聖靈廣場',km:'約 3 km',s:[
-   ['miniato','17:25','看完夕陽，趁天還沒全黑往下走（或搭 12/13 號公車）'],['pvecchio','18:15','老橋燈亮'],
-   ['strinita','18:30','從這座橋拍老橋夜景'],['spirito','19:00','Oltrarno 晚餐'],['repub','21:15','旋轉木馬'],['spadai','21:30','回飯店']]},
- {day:8,c:'fi',t:'除夕夜：大教堂打燈散步',km:'約 2 km・1.5 小時',s:[
-   ['duomo','19:30','打燈的大教堂'],['repub','20:00',''],['signoria','20:20','露天雕塑打燈'],['pvecchio','20:45',''],['spadai','21:30','回飯店']]},
- {day:9,c:'ro',t:'抵達夜：許願池 → 西班牙階梯',km:'約 3 km 來回',s:[
-   ['suite69','19:30','沿 Via Nazionale 大街出發'],['quirinale','19:45','高處看圓頂夜景'],['trevi','20:00','晚上池邊區要 €2，外圍免費'],
-   ['spagna','20:45','階梯打燈'],['suite69','21:30','原路走回（都是大路）']]},
- {day:10,c:'ro',t:'古羅馬夜景',km:'約 2.5 km',s:[
-   ['monti','18:30','Monti 區晚餐'],['colosseo','20:00','打燈的競技場（從帝國大道這側看）'],
+ {day:3,c:'ve',t:'大運河夜船（1 號線）',km:'船程約 30 分鐘',s:[
+   ['accbr','17:30','看完夕陽，Accademia 站上 1 號船，坐船頭或船尾的戶外位'],
+   ['rialto','17:50','船經過里亞托橋下，兩岸宮殿都打燈'],['uvis','18:15','Ferrovia 站下船，走 3 分鐘到飯店'],['guglie','19:00','運河邊小酒館晚餐']]},
+ {day:5,c:'fi',t:'夕陽 → 藍莓牛排 → 廣場夜景',km:'約 3 km',s:[
+   ['miniato','17:30','看完夕陽，趁天還沒全黑往下走（或搭 12/13 號公車）'],['acqua2','19:30','晚餐'],
+   ['signoria','21:00','露天雕塑打燈'],['repub','21:15','旋轉木馬'],['spadai','21:30','回飯店']]},
+ {day:8,c:'fi',t:'除夕夜：老橋 → 大教堂散步',km:'約 2.5 km・1.5 小時',s:[
+   ['oste','18:30','牛排晚餐'],['strinita','20:15','從這座橋拍老橋夜景'],['pvecchio','20:30','老橋燈亮'],['repub','20:50','想看 Odeon 21:00 電影，走過去 3 分鐘'],
+   ['duomo','21:10','打燈的大教堂'],['spadai','21:30','回飯店']]},
+ {day:9,c:'ro',t:'抵達夜：許願池',km:'約 2.5 km 來回',s:[
+   ['suite69','18:30','沿 Via Nazionale 大街出發'],['quirinale','18:45','高處看圓頂夜景'],['panetteria','19:00','晚餐'],['trevi','20:15','晚上池邊區要 €2，外圍免費'],
+   ['suite69','21:15','原路走回（都是大路）']]},
+ {day:10,c:'ro',t:'古羅馬夜景',km:'約 3 km',s:[
+   ['mizio','19:00','Monti 區晚餐'],['colosseo','20:00','打燈的競技場（從帝國大道這側看）'],
    ['fori','20:15','大道兩側遺跡打燈'],['venezia','20:45','白色紀念堂夜景'],['suite69','21:15','走 Via Nazionale 回飯店']]},
  {day:12,c:'ro',t:'萬神殿 → 天使橋',km:'約 2.5 km，回程搭計程車',s:[
-   ['pantheon','19:30','圓頂打燈'],['navona','20:00','噴泉夜景'],['angelo','20:40','天使橋＋聖天使堡打燈'],['suite69','21:30','在 Piazza Navona／天使橋旁叫計程車回去']]},
+   ['pantheon','19:00','圓頂打燈'],['montecarlo','19:30','披薩晚餐'],['navona','20:30','噴泉夜景'],['angelo','21:00','天使橋＋聖天使堡打燈'],['suite69','21:30','在天使橋旁叫計程車回去']]},
  {day:15,c:'ro',t:'特拉斯提弗列最後一晚',km:'約 1.5 km，回程搭計程車',s:[
-   ['traste','19:00','晚餐'],['sisto','21:00','走過橋，回頭看聖彼得圓頂'],['campo','21:15','鮮花廣場酒吧區'],['suite69','22:00','從 Corso Vittorio 叫計程車回飯店']]}
+   ['enzo','19:00','晚餐'],['trilussa','20:45','街頭音樂'],['sisto','21:00','走過橋，回頭看聖彼得圓頂'],['campo','21:15','鮮花廣場酒吧區'],['suite69','22:00','從 Corso Vittorio 叫計程車回飯店']]}
 ];
 const ZONES={
  ve:{title:'威尼斯',note:'整體犯罪率很低。晚上的風險主要是<b>迷路、起霧、運河邊沒有欄杆</b>，不是治安。',rows:[
@@ -572,13 +615,13 @@ function drawCity(k){
     const pts=[['uvis','威尼斯 1/29–2/2'],['spadai','佛羅倫斯 2/2–2/7'],['suite69','羅馬 2/7–2/14']];
     L.polyline(pts.map(p=>S[p[0]].ll),{color:'#fff',weight:8,opacity:.8}).addTo(layer);L.polyline(pts.map(p=>S[p[0]].ll),{color:'#c9a24f',weight:4,dashArray:'8 8'}).addTo(layer);
     pts.forEach(([id,l],i)=>L.marker(S[id].ll,{icon:pin(C[S[id].c],i+1,1)}).bindPopup(popup(id,l)).addTo(layer));
-    ['siena','sangim','chianti','pisa','tivoli'].forEach(id=>L.marker(S[id].ll,{icon:pin(C.tr,'★')}).bindPopup(popup(id,'一日遊選項')).addTo(layer));
+    ['siena','sangim','chianti','pisa','tivoli','cecchini','padova','arena'].forEach(id=>L.marker(S[id].ll,{icon:pin(C.tr,'★')}).bindPopup(popup(id,'一日遊選項')).addTo(layer));
     L.marker(S.vce.ll,{icon:pin('#7a6a55','✈')}).bindPopup(popup('vce','1/29 抵達')).addTo(layer);
     L.marker(S.fco.ll,{icon:pin('#7a6a55','✈')}).bindPopup(popup('fco','2/14 離開')).addTo(layer);
     $('#mapDay').innerHTML=`<div class="card small">🚄 威尼斯 →（2h15）→ 佛羅倫斯 →（1h40）→ 羅馬。點城市看該城所有景點，點日期看當天路線。</div>`;
   }else{
     Object.entries(S).filter(([,s])=>s.c===k).forEach(([id,s])=>{
-      L.marker(s.ll,{icon:pin(C[k],s.hotel?'H':(s.mine?'♥':'•'),s.hotel)}).bindPopup(popup(id)).addTo(layer);
+      L.marker(s.ll,{icon:pin(C[k],s.hotel?'H':(s.k==='eat'?'食':s.k==='shop'?'買':s.mine?'♥':'•'),s.hotel)}).bindPopup(popup(id)).addTo(layer);
     });
   }
   map.fitBounds(VIEWS[k].b,{padding:[10,10]});store.set('map',{k});
@@ -600,6 +643,10 @@ function drawDay(i){
 }
 
 /* ---------- plan ---------- */
+function pickRow(label,ids){
+  if(!ids||!ids.length)return '';
+  return `<div class="picks"><b>${label}</b>${ids.map(id=>`<a class="tag" href="#" onclick="openSpot('${id}');return false">${esc(S[id].n)}</a>`).join('')}</div>`;
+}
 function dayCard(i,compact){
   const x=D[i];const col=C[x.c];
   const items=x.s.map(([id,tm,note,tr],j)=>`<li><span class="n${tr?' t':''}">${tr?'🚆':j+1}</span>${tr?'':thumb(id)}
@@ -613,6 +660,7 @@ function dayCard(i,compact){
     <div class="sumrow"><div><div class="dh"><span class="dn">第 ${i+1} 幕・${CITY[x.c]}</span><span class="dt">${x.d}（${x.w}）</span><span class="theme">${esc(x.t)}</span></div>
     <div class="thumbs">${th}</div></div><span class="chev">▼</span></div></summary>
     <ul class="tl">${items}</ul>
+    ${pickRow('🍴 附近想吃的（挑一兩家）',x.eat)}${pickRow('➕ 有力氣再加',x.opt)}
     ${x.warn?`<div class="warn">⚠ ${esc(x.warn)}</div>`:''}
     ${N.map((n,k)=>n.day===i?`<div class="warn" style="background:#e9ebff;color:#4b558f">🌙 晚上：<a href="#" onclick="show('night');setTimeout(()=>{const e=document.getElementById('night${k}');e.open=true;e.scrollIntoView()},60);return false">${esc(n.t)}</a></div>`:'').join('')}
     <div class="btnrow">${compact?'':`<a class="btn p" href="#" onclick="show('map');drawDay(${i});return false">🗺️ 看路線</a>`}
@@ -626,17 +674,19 @@ function renderPlan(){
   D.forEach((x,i)=>{cal.innerHTML+=`<div class="d" style="background:${C[x.c]}" onclick="openDay(${i})">${x.d}<small>${esc(x.t.split(/[・：→]/)[0].slice(0,6))}</small></div>`});
   cal.innerHTML+=`<div class="d" style="background:#a08c6a">2/15<small>抵台 20:40</small></div>`;
   const CH={0:'第一章・水都威尼斯',4:'第二章・花之城佛羅倫斯',9:'第三章・永恆之城羅馬'};
-  $('#days').innerHTML=D.map((x,i)=>(CH[i]?`<div class="chapter"><span>${CH[i]}</span></div>`:'')+dayCard(i)).join('');
+  $('#days').innerHTML=D.map((x,i)=>(CH[i]?`<div class="chapter"><span>${CH[i]}</span></div>`:'')+dayCard(i)).join('')+
+   `<h2>清單裡這次沒排的</h2><div class="card">${SKIP.map(([id,n,why])=>`<div class="zone"><div><b>${id?`<a href="#" onclick="openSpot('${id}');return false">${esc(n)}</a>`:esc(n)}</b><br><span class="small">${esc(why)}</span></div></div>`).join('')}</div>`;
 }
 
 function openDay(i){const el=document.getElementById('day'+i);if(!el)return;el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}
 /* ---------- spots ---------- */
 let spotFilter='all';
+const KIND={eat:'🍴',shop:'🛍️',see:'📷'};
 function spotCard(id){
   const s=S[id];const b=BADGE[s.b];
-  const days=D.map((x,i)=>x.s.some(y=>y[0]===id)?`<a href="#" onclick="show('plan');setTimeout(()=>openDay(${i}),60);return false">${x.d}</a>`:'').filter(Boolean);
+  const days=D.map((x,i)=>x.s.some(y=>y[0]===id)||(x.eat||[]).includes(id)||(x.opt||[]).includes(id)?`<a href="#" onclick="show('plan');setTimeout(()=>openDay(${i}),60);return false">${x.d}</a>`:'').filter(Boolean);
   const m=IMG[id];const ex=EX[id];
-  return `<details class="card spot fold" id="spot-${id}"><summary><div class="srow">${m?`<img loading="lazy" src="${m.img}" alt="">`:'<span class="noimg">📍</span>'}
+  return `<details class="card spot fold" id="spot-${id}"><summary><div class="srow">${m?`<img loading="lazy" src="${m.img}" alt="">`:`<span class="noimg">${KIND[s.k]||'📍'}</span>`}
    <div class="tx"><div class="nm2">${esc(s.n)}</div><div class="meta2">${s.hotel?'🏨 住宿':`<span class="stars" style="font-size:11px">${'★'.repeat(s.mine?5:s.b!=='free'?4:3)}</span>`}<span class="badge ${b[1]}" style="font-size:10px;padding:1px 7px">${b[0]}</span></div></div><span class="chev">▼</span></div></summary>
    ${gallery(id)}
    <div class="it small">${esc(s.it)}</div>
@@ -646,7 +696,7 @@ function spotCard(id){
    ${ex&&ex.see&&ex.see.length?`<div class="must"><div class="mh">⭐ 必看</div><ol>${ex.see.map(([a,b])=>`<li><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</li>`).join('')}</ol></div>`:''}
    ${ex&&ex.tip?`<div class="warn">💡 ${esc(ex.tip)}</div>`:''}
    <dl class="kv">${s.price?`<dt>票價</dt><dd>${esc(s.price)}</dd>`:''}${s.hours?`<dt>時間</dt><dd>${esc(s.hours)}</dd>`:''}${days.length?`<dt>排在</dt><dd>${days.join('、')}</dd>`:''}</dl>
-   <div class="btnrow"><a class="btn p" target="_blank" href="${gdir(s.ll)}">導航</a><a class="btn" target="_blank" href="${gmap(s.it+' '+(s.c==='tr'?'Italy':CITY[s.c]))}">Google 地圖</a>${s.url?`<a class="btn" target="_blank" href="${s.url}">官網／訂票</a>`:''}<a class="btn" href="#" onclick="show('map');focusSpot('${id}');return false">在地圖看</a></div>
+   <div class="btnrow"><a class="btn p" target="_blank" href="${gdir(s.ll)}">導航</a><a class="btn" target="_blank" href="${gmap(s.it+' '+(s.c==='tr'?'Italy':CITY[s.c]))}">Google 地圖</a>${s.url?`<a class="btn" target="_blank" href="${s.url}">官網／訂票</a>`:''}${REEL[id]?`<a class="btn" target="_blank" href="${REEL[id]}">🎬 原貼文</a>`:''}<a class="btn" href="#" onclick="show('map');focusSpot('${id}');return false">在地圖看</a></div>
   </details>`;
 }
 function gallery(id){
@@ -660,6 +710,7 @@ function renderSpots(){
   const list=Object.keys(S).filter(id=>{
     const s=S[id];
     if(spotFilter==='mine'&&!s.mine)return false;
+    if(spotFilter==='eat'&&s.k!=='eat'&&id!=='zaza')return false;
     if(spotFilter==='must'&&s.b==='free')return false;
     if(['ve','fi','ro','tr'].includes(spotFilter)&&s.c!==spotFilter)return false;
     if(!q)return true;
@@ -669,7 +720,7 @@ function renderSpots(){
 }
 function initSpots(){
   const sc=$('#spotChips');
-  [['all','全部'],['mine','🩷 我們想去'],['must','🎟️ 要預約'],['ve','威尼斯'],['fi','佛羅倫斯'],['ro','羅馬'],['tr','一日遊']].forEach(([k,l])=>{
+  [['all','全部'],['mine','🩷 我們想去'],['must','🎟️ 要預約'],['eat','🍴 吃的'],['ve','威尼斯'],['fi','佛羅倫斯'],['ro','羅馬'],['tr','一日遊']].forEach(([k,l])=>{
     const b=document.createElement('button');b.className='chip'+(k==='all'?' on':'');b.textContent=l;b.dataset.k=k;
     b.onclick=()=>{spotFilter=k;sc.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));renderSpots()};sc.appendChild(b);
   });
@@ -683,18 +734,24 @@ function focusSpot(id){const s=S[id];drawCity(s.c==='tr'?'all':s.c);setTimeout((
 /* ---------- booking ---------- */
 const BOOK=[
  {g:'⚡ 越早越好（會賣完）',items:[
-  ['colosseo','羅馬競技場（2/8 早上）','官方票通常約 1 個月前開賣，開賣就買；實名制，要填護照姓名'],
+  ['colosseo','羅馬競技場（2/8 早上）','官方票多半 30 天前開賣 → 約 1/9 就去買；實名制，要填護照姓名'],
   ['vatican','梵蒂岡博物館（2/9 早上第一場）','官網約 60 天前開放'],
   ['borghese','博爾蓋塞美術館（2/11 09:00）','只能預約，場次少'],
   ['duomo','佛羅倫斯圓頂（2/4 早上）','買 Brunelleschi Pass 時就要選圓頂時段']]},
  {g:'👍 建議先訂',items:[
   ['uffizi','烏菲茲（2/3 08:15）','淡季也可現場，但預約最省時間'],
   ['accad','學院美術館大衛像（2/4 下午）',''],
-  ['sanmarco','聖馬可大教堂（1/30）','嘉年華開幕日人多'],
+  ['sanmarco','聖馬可大教堂（1/30）','嘉年華週末人多'],
   ['ducale','總督宮（1/30 下午）',''],
   ['zaza','Trattoria Zà Zà 晚餐（2/4）','打電話或網站訂位'],
-  ['pantheon','萬神殿（2/10）','可現場，週末建議線上'],
+  ['pantheon','萬神殿（2/12）','可現場，週末建議線上'],
   ['pitti','碧提宮＋波波里（2/6）',''],
+  ['fenice','鳳凰歌劇院（2/1）','月曆公布後確認當天有開'],
+  ['acqua2','Acqua al 2 晚餐（2/3）','藍莓牛排'],
+  ['oste','Trattoria Dall\'Oste 晚餐（2/6 除夕）','丁骨牛排'],
+  ['felice','Felice a Testaccio 午餐（2/13）','週六一定要先訂'],
+  ['doria','多利亞潘菲利美術館（2/12）','時段票'],
+  ['vicus','水之城地下遺址（2/12）','先查當天場次'],
   ['chianti','KKday 托斯卡尼一日遊（2/5）','確認：2 月有出團、集合點、含哪些小鎮／酒莊、午餐、取消規則']]},
  {g:'🚆 交通',items:[
   ['smn','威尼斯 → 佛羅倫斯 2/2 13:05','Trenitalia／Italo，早買便宜'],
@@ -759,7 +816,7 @@ function renderTips(){
    <tr><td style="color:${C.ro}"><b>羅馬</b></td><td>3–14°C</td><td>中</td><td>曬太陽暖、陰影冷，洋蔥式穿搭</td></tr></table>
    <div class="warn">☀ 日落約 17:20–17:35，下午 5 點多天黑 → 戶外景點排早上。</div>`;
   $('#dates').innerHTML=`<table>
-   <tr><td><b>1/30–2/9</b></td><td>威尼斯嘉年華（最後兩個週末最擠）</td></tr>
+   <tr><td><b>1/23–2/9</b></td><td>威尼斯嘉年華（最後兩個週末最擠）</td></tr>
    <tr><td><b>2/6–2/7</b></td><td>農曆除夕／初一</td></tr>
    <tr><td><b>2/7（日）</b></td><td>每月第一個週日：國家博物館免費 → 人超多</td></tr>
    <tr><td><b>2/9（二）</b></td><td>嘉年華最後一天 Martedì Grasso</td></tr>
