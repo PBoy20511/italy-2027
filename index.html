@@ -640,7 +640,7 @@ function drawDay(i){
   });
   [...(day.eat||[]),...(day.opt||[])].forEach(id=>{if(ids.includes(id))return;
     L.marker(S[id].ll,{icon:pin('#b8a888',S[id].k==='eat'?'食':'＋'),zIndexOffset:-500}).bindPopup(popup(id,(day.eat||[]).includes(id)?'附近想吃的':'有力氣再加')).addTo(layer)});
-  map.fitBounds(L.latLngBounds(route).pad(0.15),{maxZoom:16});
+  map.fitBounds(L.latLngBounds(route),{maxZoom:17,padding:[28,28],animate:false});
   $('#mapDay').innerHTML=dayCard(i,true);
   store.set('map',{i});
 }
