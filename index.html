@@ -117,6 +117,15 @@ th,td{border-bottom:2px dotted var(--line);padding:7px 4px;text-align:left;verti
 th{color:var(--sub);font-weight:700}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dotted var(--line)}
 .ck input{width:22px;height:22px;margin-top:1px;accent-color:var(--brand)}
+#sheet{position:fixed;inset:0;z-index:1200;background:rgba(70,55,35,.45);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden],#back[hidden]{display:none}
+.shbox{background:var(--bg);width:100%;max-width:720px;max-height:88vh;max-height:88dvh;border-radius:24px 24px 0 0;display:flex;flex-direction:column}
+.shbar{display:flex;justify-content:flex-end;padding:10px 14px 4px;position:relative}
+.shbar span{position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--line)}
+#sheetX,#back{font:900 14px "Zen Maru Gothic",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--gold);border-radius:999px;padding:9px 15px;cursor:pointer}
+#sheetBody{overflow:auto;overscroll-behavior:contain;padding:0 12px max(16px,env(safe-area-inset-bottom))}
+#sheetBody .chev{display:none}
+#back{position:fixed;left:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:1100;box-shadow:var(--shadow)}
 .bk .badge{white-space:nowrap;display:inline-block}
 .bk .th{flex:none;width:72px;height:72px;object-fit:cover;border-radius:12px;margin:0}
 .bk .ph{display:grid;place-items:center;font-size:28px;background:var(--line)}
@@ -205,6 +214,8 @@ details.fold[open]>summary{margin-bottom:6px}
     <h1>義大利之旅</h1>
     <div class="meta">1/29 – 2/15・威尼斯 → 佛羅倫斯 → 羅馬</div></div><div id="today"></div></div>
 </header>
+<button id="back" hidden>← 回到剛剛</button>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="景點介紹" hidden><div class="shbox"><div class="shbar"><span></span><button id="sheetX">✕ 關閉</button></div><div id="sheetBody"></div></div></div>
 <nav id="tabs">
   <button data-t="map" class="on"><i>🗺️</i>地圖</button>
   <button data-t="plan"><i>📖</i>任務</button>
@@ -570,14 +581,30 @@ const year=2027;
 const dateOf=s=>{const[m,d]=s.split('/').map(Number);return new Date(year,m-1,d)};
 
 /* tabs */
-function show(t){
+function setTab(t,y){
   if(t==='stay'||t==='tips')t='info';
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='s-'+t||(t==='info'&&(s.id==='s-stay'||s.id==='s-tips'))));
   if(t==='map'&&map)setTimeout(()=>map.invalidateSize(),50);
-  window.scrollTo(0,0);store.set('tab',t);
+  if(cur&&tab!==t)tabY[tab]=scrollY;
+  tab=t;store.set('tab',t);window.scrollTo(0,y||0);
 }
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+/* 每次跳轉前記住「在哪個分頁、捲到哪、開著哪張介紹、地圖看哪裡」，返回時原樣還原。手機的返回鍵也走這裡。 */
+let tab='map',cur=false,sheetId=null;const tabY={},trail=[];
+history.replaceState({n:0},'');
+function remember(jump){trail.push({tab,y:scrollY,sheet:sheetId,jump,m:JSON.stringify(store.get('map',null)),v:map&&tab==='map'?[map.getCenter(),map.getZoom()]:null});
+  history.pushState({n:trail.length},'');backPill()}
+function backPill(){const l=trail[trail.length-1];$('#back').hidden=!(l&&l.jump)||!!sheetId}
+function show(t){if(cur)remember(true);closeSheet();setTab(t,0);backPill()}
+onpopstate=e=>{const n=(e.state&&e.state.n)||0;let s=null;while(trail.length>n)s=trail.pop();if(!s)return;
+  closeSheet();
+  if(s.tab==='map'&&s.v&&s.m!==JSON.stringify(store.get('map',null))){const k=JSON.parse(s.m)||{};k.i!=null&&D[k.i]?drawDay(k.i):drawCity(k.k||'all')}
+  setTab(s.tab,s.y);if(s.tab==='map'&&s.v)setTimeout(()=>map.setView(s.v[0],s.v[1],{animate:false}),70);
+  if(s.sheet)fillSheet(s.sheet);backPill()};
+$('#back').onclick=()=>history.back();
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+  if(t===tab){window.scrollTo({top:0,behavior:'smooth'});return}
+  remember(false);setTab(t,tabY[t]||0);backPill()};
 
 /* ---------- map ---------- */
 let map,layer;
@@ -736,9 +763,13 @@ function initSpots(){
   });
   $('#q').oninput=renderSpots;renderSpots();
 }
-function openSpot(id){show('spots');spotFilter='all';$('#q').value='';
-  document.querySelectorAll('#spotChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.k==='all'));renderSpots();
-  setTimeout(()=>{const el=document.getElementById('spot-'+id);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='3px solid var(--brand)';setTimeout(()=>el.style.outline='',1800)}},80)}
+/* 景點介紹：在原地彈出，不切換分頁 */
+function openSpot(id){remember(false);fillSheet(id);backPill()}
+function fillSheet(id){sheetId=id;const b=$('#sheetBody');b.innerHTML=spotCard(id).replace(`id="spot-${id}"`,'open');
+  b.querySelector('summary').onclick=e=>e.preventDefault();b.scrollTop=0;$('#sheet').hidden=false;document.documentElement.style.overflow='hidden';$('#sheetX').focus({preventScroll:true})}
+function closeSheet(){sheetId=null;$('#sheet').hidden=true;document.documentElement.style.overflow=''}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.closest('#sheetX'))history.back()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetId)history.back()});
 function focusSpot(id){const s=S[id];drawCity(s.c==='tr'?'all':s.c);setTimeout(()=>{map.setView(s.ll,16);layer.eachLayer(m=>{if(m.getLatLng&&m.getLatLng().equals(L.latLng(s.ll)))m.openPopup()})},120)}
 
 /* ---------- booking ---------- */
@@ -903,7 +934,7 @@ function initToday(){
 initMap();renderNight();renderPlan();initSpots();renderBook();renderStay();renderTips();initToday();
 const ti=todayIndex();
 if(ti>=0)drawDay(ti);else{const m=store.get('map',{k:'all'});if(m.i!=null&&D[m.i])drawDay(m.i);else drawCity(m.k||'all')}
-const lastTab=store.get('tab','map');if(lastTab!=='map')show(lastTab);
+const lastTab=store.get('tab','map');if(lastTab!=='map')setTab(lastTab,0);cur=true;
 </script>
 </body>
 </html>
