@@ -117,6 +117,13 @@ th,td{border-bottom:2px dotted var(--line);padding:7px 4px;text-align:left;verti
 th{color:var(--sub);font-weight:700}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:2px dotted var(--line)}
 .ck input{width:22px;height:22px;margin-top:1px;accent-color:var(--brand)}
+.bk .badge{white-space:nowrap;display:inline-block}
+.bk .th{flex:none;width:72px;height:72px;object-fit:cover;border-radius:12px;margin:0}
+.bk .ph{display:grid;place-items:center;font-size:28px;background:var(--line)}
+.bkb{flex:1;min-width:0}
+.bl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bl a{font-size:13px;font-weight:700;padding:6px 10px;border-radius:99px;border:2px solid var(--line);text-decoration:none;color:inherit}
+.bl a.main{background:var(--brand);border-color:var(--brand);color:#fff}
 .ck.done .t{text-decoration:line-through;color:var(--sub)}
 .small{font-size:12px;color:var(--sub)}
 .hotel h3{margin:0 0 4px;font:900 17px var(--serif)}
@@ -286,9 +293,9 @@ const S={
  guglie:{n:'Cannaregio 運河／Guglie 橋',it:'Ponte delle Guglie',c:'ve',ll:[45.44357,12.32695],b:'free',d:'飯店旁邊的在地區域，晚餐、酒吧 bacaro（威尼斯小酒館 cicchetti）很多。'},
  rialto:{n:'里亞托橋',it:'Ponte di Rialto',c:'ve',ll:[45.43803,12.33589],b:'free',d:'大運河最有名的石橋。清晨或晚上人少好拍。'},
  mercato:{n:'里亞托市場',it:'Mercato di Rialto',c:'ve',ll:[45.43955,12.33404],b:'free',d:'魚市週二–週六早上；蔬果市場週一–週六。網友推 7:30 去最新鮮。週日公休。',close:'週日（魚市週日、一休）'},
- sanmarco:{n:'聖馬可大教堂',it:'Basilica di San Marco',c:'ve',ll:[45.43452,12.33972],b:'rec',mine:0,d:'金色馬賽克拜占庭教堂。淡季也常排隊，官網買預約時段票可直接進；需遮肩膝、不能背大包包。',price:'基本門票約 €3–6＋預約費；黃金祭壇、博物館另計',hours:'週日／宗教節日上午只開放彌撒，觀光從下午開始',url:'https://www.basilicasanmarco.it/'},
+ sanmarco:{n:'聖馬可大教堂',it:'Basilica di San Marco',c:'ve',ll:[45.43452,12.33972],b:'rec',mine:0,d:'金色馬賽克拜占庭教堂。淡季也常排隊，官網買預約時段票可直接進；需遮肩膝、不能背大包包。',price:'€10；加黃金祭壇或博物館 €20',hours:'週日／宗教節日上午只開放彌撒，觀光從下午開始',url:'https://www.basilicasanmarco.it/'},
  campanile:{n:'聖馬可鐘樓',it:"Campanile di San Marco",c:'ve',ll:[45.43400,12.33889],b:'rec',d:'有電梯直上，俯瞰整個潟湖。天氣好才值得。',price:'約 €10–15'},
- ducale:{n:'總督宮＋嘆息橋',it:'Palazzo Ducale',c:'ve',ll:[45.43369,12.34036],b:'rec',d:'威尼斯共和國權力中心，裡面可走過嘆息橋到監獄。建議官網預約；想看密道要另訂「Secret Itineraries」導覽。',price:'約 €25–30（官網）',url:'https://palazzoducale.visitmuve.it/'},
+ ducale:{n:'總督宮＋嘆息橋',it:'Palazzo Ducale',c:'ve',ll:[45.43369,12.34036],b:'rec',d:'威尼斯共和國權力中心，裡面可走過嘆息橋到監獄。建議官網預約；想看密道要另訂「Secret Itineraries」導覽。',price:'€35；提早 30 天買 €30',url:'https://palazzoducale.visitmuve.it/'},
  sospiri:{n:'嘆息橋（外觀）',it:'Ponte dei Sospiri',c:'ve',ll:[45.43413,12.34089],b:'free',d:'從 Ponte della Paglia 橋上拍外觀，免費。'},
  bovolo:{n:'蝸牛階梯',it:'Scala Contarini del Bovolo',c:'ve',ll:[45.43486,12.33349],b:'rec',d:'藏在巷子裡的螺旋樓梯塔，上去可看屋頂。人數有限，可線上訂。',price:'約 €8–10'},
  acqua:{n:'沉船書店',it:'Libreria Acqua Alta',c:'ve',ll:[45.43812,12.34277],b:'free',d:'書放在浴缸、貢多拉裡，後院有書本樓梯。現場排隊，空間小。'},
@@ -400,10 +407,10 @@ const D=[
    ['nerbone','12:45','牛肚包，在中央市場一樓'],['accad','14:15','大衛像'],['nino','16:15','伴手禮試吃'],['zaza','19:30','晚餐（先訂位）']],
   opt:['mcentrale'],
   warn:'你們找到的心得對 Zà Zà 評價兩極：有人嫌丁骨牛排筋多，布丁則有好評。牛排想吃好一點就留給 2/6 的 Dall\'Oste。'},
- {d:'2/5',w:'五',c:'tr',t:'托斯卡尼一日遊（KKday 團）',s:[
+ {d:'2/5',w:'五',c:'tr',t:'托斯卡尼一日遊（還沒訂）',s:[
    ['smn','~08:00','集合（地點以訂單憑證為準）',1],['siena','上午','常見行程：西恩納。有空找手工首飾店 Alvian（Google 地圖上沒有，要現場問）'],
    ['sangim','中午','聖吉米尼亞諾'],['chianti','下午','奇揚第酒莊品酒'],['spadai','~19:00','回佛羅倫斯',1]],
-  warn:'站點以你訂的團為準。冬天日照短、部分酒莊休息，訂前確認 2/5 有出團、含哪些點、取消規則。'},
+  warn:'站點以你訂的團為準。冬天日照短、部分酒莊休息，訂前確認 2/5 有出團、含哪些點、取消規則。訂團連結在「預約」。'},
  {d:'2/6',w:'六',c:'fi',t:'碧提宮 → 過橋 → 新聖母・除夕',s:[
    ['pitti','09:00','碧提宮＋波波里花園（冬天 16:30 關）'],['spirito','12:30','午餐'],['strinita','14:00','過橋回北岸'],
    ['strozzi','14:20',''],['odeon','14:40','一樓書店；想看電影晚上 21:00 再來'],['smnch','15:45','教堂＋古老藥局買伴手禮'],['oste','18:30','除夕大牛排，哥哥一起吃（訂 3 位）']],
@@ -459,7 +466,7 @@ const SKIP=[
  ['fondaco','德國商館天台','2025/5 關閉，只剩零星特別開放日，目前沒有可訂日期。有公布 1/30–2/1 的場次再加，就在里亞托橋旁。'],
  ['arena','維羅納競技場','方向跟威尼斯 → 佛羅倫斯不順，露天歌劇也只在夏天。'],
  ['padova','帕多瓦解剖學教室','唯一順路的機會是 2/2：早上先搭車到帕多瓦看完，再換車去佛羅倫斯（13:05 那班要改）。'],
- ['cecchini','Cecchini 肉舖餐廳','在 Panzano，沒有車很難去，也不在 KKday 團的路線上。真的想吃就用它取代 2/5 的團。'],
+ ['cecchini','Cecchini 肉舖餐廳','在 Panzano，沒有車很難去，也不在一日遊團的路線上。真的想吃就用它取代 2/5 的團。'],
  ['bonelli','Osteria Bonelli','離飯店直線約 5 公里，附近沒有其他清單景點。'],
  ['alessandrina','亞歷山大圖書館','在大學裡，跟其他點都不順路。'],
  [null,'三一教堂古老圖書館','查不到確切入口和開放方式。'],
@@ -737,15 +744,16 @@ function focusSpot(id){const s=S[id];drawCity(s.c==='tr'?'all':s.c);setTimeout((
 /* ---------- booking ---------- */
 const BOOK=[
  {g:'⚡ 越早越好（會賣完）',items:[
+  ['chianti','托斯卡尼一日遊（2/5 五）— 還沒訂','首選 Klook 聖吉米尼亞諾＋西恩納＋奇揚第，含午餐和品酒，和 2/5 的行程最合。先選 2/5 看有沒有出團，再看集合點和取消規則'],
   ['colosseo','羅馬競技場（2/8 早上）','官方票多半 30 天前開賣 → 約 1/9 就去買；實名制，要填護照姓名'],
-  ['vatican','梵蒂岡博物館（2/9 早上第一場）','官網約 60 天前開放'],
+  ['vatican','梵蒂岡博物館（2/9 早上第一場）','約 60 天前開賣，照這樣算 2/9 現在應該已經能買'],
   ['borghese','博爾蓋塞美術館（2/11 09:00）','只能預約，場次少'],
   ['duomo','佛羅倫斯圓頂（2/4 早上）','買 Brunelleschi Pass 時就要選圓頂時段']]},
  {g:'👍 建議先訂',items:[
-  ['uffizi','烏菲茲（2/3 08:15）','淡季也可現場，但預約最省時間'],
+  ['uffizi','烏菲茲（2/3 08:15）','2027 年的票 12/14 已開賣'],
   ['accad','學院美術館大衛像（2/4 下午）',''],
   ['sanmarco','聖馬可大教堂（1/30）','嘉年華週末人多'],
-  ['ducale','總督宮（1/30 下午）',''],
+  ['ducale','總督宮（1/30 下午）','提早 30 天買比較便宜 → 12/31 前買'],
   ['zaza','Trattoria Zà Zà 晚餐（2/4）','打電話或網站訂位'],
   ['pantheon','萬神殿（2/12）','可現場，週末建議線上'],
   ['pitti','碧提宮＋波波里（2/6）',''],
@@ -754,8 +762,8 @@ const BOOK=[
   ['oste','Trattoria Dall\'Oste 晚餐（2/6 除夕）','丁骨牛排，含哥哥訂 3 位'],
   ['felice','Felice a Testaccio 午餐（2/13）','週六一定要先訂'],
   ['doria','多利亞潘菲利美術館（2/12）','時段票'],
-  ['vicus','水之城地下遺址（2/12）','先查當天場次'],
-  ['chianti','KKday 托斯卡尼一日遊（2/5）','確認：2 月有出團、集合點、含哪些小鎮／酒莊、午餐、取消規則']]},
+  ['vicus','水之城地下遺址（2/12）','電話或 WhatsApp 預約：+39 339 778 6192'],
+  ]},
  {g:'🚆 交通',items:[
   ['smn','威尼斯 → 佛羅倫斯 2/2 13:05','Trenitalia／Italo，早買便宜'],
   ['termini','佛羅倫斯 → 羅馬 2/7 13:43',''],
@@ -766,21 +774,49 @@ const BOOK=[
   ['suite69','羅馬：免費取消期限 2/2','入住 5 天前'],
   ['spadai','佛羅倫斯：已付款、不可取消','城市稅現場付']]}
 ];
+/* 訂票連結：[顯示文字, 網址]，第一個是主要按鈕 */
+const BL={
+ chianti:[['Klook 訂這團','https://www.klook.com/en-US/activity/126633-san-gimignano-siena-tour-with-wine-tasting-and-lunch-in-florence/'],['Klook 含比薩版','https://www.klook.com/zh-TW/activity/12291-highlights-tuscany-siena-chianti-san-gimignano-pisa-florence/'],['KKday 比較','https://www.kkday.com/en/product/7017-san-gimignano-siena-and-chianti-day-tour-from-florence-italy']],
+ colosseo:[['官方訂票','https://ticketing.colosseo.it/en/'],['Klook','https://www.klook.com/zh-TW/activity/15699-colosseum-skip-line-ticket-rome/']],
+ vatican:[['官方訂票','https://tickets.museivaticani.va/'],['Klook','https://www.klook.com/zh-TW/activity/19636-vatican-museums-sistine-chapel-ticket-rome/']],
+ borghese:[['官方訂票','https://galleriaborghese.cultura.gov.it/en/'],['Klook','https://www.klook.com/en-US/activity/107497-borghese-gallery-skip-line-admission-rome/']],
+ duomo:[['官方訂票','https://tickets.duomo.firenze.it/en/']],
+ uffizi:[['官方訂票','https://tickets.uffizi.it/'],['Klook','https://www.klook.com/en-US/destination/p50294847-uffizi-gallery/']],
+ accad:[['官方網站','https://www.galleriaaccademiafirenze.it/'],['Klook','https://www.klook.com/zh-TW/activity/16872-accademia-gallery-skip-ticket-florence/']],
+ sanmarco:[['官方訂票','https://tickets.basilicasanmarco.it/']],
+ ducale:[['官方訂票','https://muve.vivaticket.it/'],['Klook','https://www.klook.com/en-US/destination/p50110167-doges-palace/']],
+ zaza:[['餐廳訂位','https://trattoriazaza.it']],
+ pantheon:[['官方訂票','https://www.museiitaliani.it/musei/33f77159-0acd-40c4-8524-701f33aae108'],['Klook','https://www.klook.com/en-US/destination/p50174656-pantheon/']],
+ pitti:[['官方訂票','https://tickets.uffizi.it/']],
+ fenice:[['官網・開放月曆','https://www.festfenice.com/']],
+ acqua2:[['餐廳網站','https://www.acquaal2.it/'],['打電話','tel:+39055284170']],
+ oste:[['餐廳訂位','https://trattoriadalloste.com/']],
+ felice:[['打電話訂位','tel:+39065746800'],['餐廳資料','https://www.turismoroma.it/en/hospitality/felice']],
+ doria:[['官方訂票','https://www.doriapamphilj.it/en/rome/your-visit/']],
+ vicus:[['WhatsApp 預約','https://wa.me/393397786192'],['官網','https://www.vicuscaprarius.com/']],
+ smn:[['Trenitalia','https://www.trenitalia.com/en.html'],['Italo','https://www.italotreno.com/en']],
+ termini:[['Trenitalia','https://www.trenitalia.com/en.html'],['Italo','https://www.italotreno.com/en']],
+ burano:[['官方網站','https://actv.avmspa.it/'],['Klook','https://www.klook.com/en-US/activity/16199-actv-vaporetto-bus-transports-tourist-ticket-venice/']],
+ fco:[['Trenitalia','https://www.trenitalia.com/en.html']]
+};
 function renderBook(){
-  const done=store.get('book',{});
+  /* 勾選改用項目 id 記錄；舊版用順序記的勾，第一次打開時轉過來 */
+  let done=store.get('book2',null);
+  if(!done){const old=store.get('book',{}),m={"0-0":"colosseo","0-1":"vatican","0-2":"borghese","0-3":"duomo","1-0":"uffizi","1-1":"accad","1-2":"sanmarco","1-3":"ducale","1-4":"zaza","1-5":"pantheon","1-6":"pitti","1-7":"chianti","2-0":"smn","2-1":"termini","2-2":"burano","2-3":"fco","3-0":"uvis","3-1":"suite69","3-2":"spadai"};done={};for(const k in old)if(old[k]&&m[k])done[m[k]]=true;store.set('book2',done)}
   $('#bookList').innerHTML=BOOK.map((g,gi)=>`<h3>${g.g}</h3><div class="card">`+g.items.map(([id,t,n],k)=>{
-    const key=gi+'-'+k;const s=S[id];const b=BADGE[s.b];
-    return `<label class="ck${done[key]?' done':''}"><input type="checkbox" data-k="${key}"${done[key]?' checked':''}>
-     <div style="flex:1"><div class="t"><b>${esc(t)}</b> <span class="badge ${b[1]}" style="font-size:10px;padding:1px 6px">${b[0]}</span></div>
-     ${n?`<div class="small">${esc(n)}</div>`:''}
-     <div class="small">${s.price?esc(s.price)+'　':''}${s.url?`<a target="_blank" href="${s.url}">官網</a>　`:''}<a href="#" onclick="openSpot('${id}');return false">介紹</a></div></div></label>`}).join('')+'</div>').join('')+
+    const key=id;const s=S[id];const b=BADGE[s.b];
+    return `<div class="ck bk${done[key]?' done':''}"><input type="checkbox" aria-label="已訂好" data-k="${key}"${done[key]?' checked':''}>
+     ${thumb(id)||`<span class="th ph">${KIND[s.k]||'🎫'}</span>`}
+     <div class="bkb"><div class="t"><b>${esc(t)}</b> <span class="badge ${b[1]}" style="font-size:10px;padding:1px 6px">${b[0]}</span></div>
+     ${n?`<div class="small">${esc(n)}</div>`:''}${s.price?`<div class="small">${esc(s.price)}</div>`:''}
+     <div class="bl">${(BL[id]||[]).map(([x,u],j)=>`<a class="${j?'':'main'}" target="_blank" rel="noopener" href="${u}">${x}</a>`).join('')}<a href="#" onclick="openSpot('${id}');return false">介紹</a></div></div></div>`}).join('')+'</div>').join('')+
    `<h3>📌 各地「休館日」速查</h3><div class="card"><table><tr><th>地點</th><th>休</th><th>影響</th></tr>
    <tr><td>烏菲茲、學院、碧提</td><td>週一</td><td>佛羅倫斯沒有週一，OK</td></tr>
    <tr><td>博爾蓋塞</td><td>週一</td><td>排 2/11（四）</td></tr>
    <tr><td>梵蒂岡博物館</td><td>週日、2/11</td><td>排 2/9（二）</td></tr>
    <tr><td>聖彼得大教堂</td><td>週三上午</td><td>排 2/9</td></tr>
    <tr><td>里亞托魚市</td><td>週日、週一</td><td>排 1/30（六）</td></tr></table></div>`;
-  $('#bookList').onchange=e=>{const k=e.target.dataset.k;if(!k)return;const d=store.get('book',{});d[k]=e.target.checked;store.set('book',d);e.target.closest('.ck').classList.toggle('done',e.target.checked)};
+  $('#bookList').onchange=e=>{const k=e.target.dataset.k;if(!k)return;const d=store.get('book2',{});d[k]=e.target.checked;store.set('book2',d);e.target.closest('.ck').classList.toggle('done',e.target.checked)};
 }
 
 /* ---------- stay ---------- */
